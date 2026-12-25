@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Học Kì I – Hóa Học 12 (Kết Nối Tri Thức)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Nút bấm 3D xúc giác cho phương án trắc nghiệm */
+        .btn-3d {
+            transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 3px 0 0 #cbd5e1;
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 0 #94a3b8;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 0 #94a3b8;
+        }
+        .btn-3d-selected {
+            background-color: #eef2ff !important;
+            border-color: #4f46e5 !important;
+            color: #312e81 !important;
+            box-shadow: 0 3px 0 0 #4f46e5 !important;
+        }
+        .btn-3d-correct {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+            box-shadow: 0 3px 0 0 #10b981 !important;
+        }
+        .btn-3d-wrong {
+            background-color: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+            box-shadow: 0 3px 0 0 #ef4444 !important;
+        }
+
+        /* Hiệu ứng nhấp nháy đồng hồ khi còn dưới 5 phút */
+        @keyframes pulseDanger {
+            0%, 100% { background-color: #fee2e2; color: #b91c1c; border-color: #ef4444; }
+            50% { background-color: #ef4444; color: #ffffff; border-color: #b91c1c; }
+        }
+        .timer-danger {
+            animation: pulseDanger 1s infinite;
+        }
+
+        /* Chỉ số hóa học chuẩn đẹp */
+        sub, sup {
+            font-size: 74%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+        sup { top: -0.45em; }
+        sub { bottom: -0.22em; }
+
+        /* Kí hiệu thế điện cực chuẩn E° đẹp */
+        .e-std {
+            display: inline-flex;
+            align-items: baseline;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        /* Thanh cuộn tinh gọn */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Tối ưu khi In / Lưu PDF Phiếu Báo Điểm */
+        @media print {
+            body { background: #ffffff !important; }
+            .no-print { display: none !important; }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION CONTAINER                                          -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- MÀN HÌNH 1: KHỞI ĐỘNG (START SCREEN)                                  -->
+    <!-- ===================================================================== -->
+    <section id="start-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-indigo-50 via-white to-cyan-50">
+        <div class="w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-indigo-800 via-blue-800 to-teal-700 p-6 sm:p-8 text-white relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-white/10 blur-xl"></div>
+                <div class="absolute right-12 -bottom-12 w-36 h-36 rounded-full bg-teal-300/20 blur-xl"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold tracking-wide uppercase mb-3">
+                            ⚗️ Hóa Học 12 • Kết Nối Tri Thức (NH 2026 – 2027)
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                            Đề Ôn Thi Học Kì I (Chương I &rarr; Chương V)
+                        </h1>
+                        <p class="text-blue-100 text-sm sm:text-base mt-1.5">
+                            Cấu trúc đề thi TN THPT • 28 câu hỏi (40 lệnh hỏi) • Thang điểm 10,00 • 50 phút
+                        </p>
+                        <div class="mt-3 inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs sm:text-sm font-semibold text-cyan-50">
+                            <span>👩‍🏫 Biên soạn &amp; thiết lập: <b>Cô Võ Thị Huyền Trang</b></span>
+                            <span class="opacity-70">•</span>
+                            <span>Môn Hóa học – Trường THPT Đắk Mil</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openTeacherModal()" class="self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-sm font-semibold transition">
+                        <span>👩‍🏫</span> Góc Giáo Viên
+                    </button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Tóm tắt cấu trúc 3 phần -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-100">
+                        <div class="text-xs font-bold text-indigo-700 uppercase">Phần I • 4,50 điểm</div>
+                        <div class="font-bold text-slate-800 mt-0.5">18 câu Nhiều lựa chọn</div>
+                        <div class="text-xs text-slate-600 mt-0.5">0,25đ / câu • Tự trộn A/B/C/D</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-100">
+                        <div class="text-xs font-bold text-emerald-700 uppercase">Phần II • 4,00 điểm</div>
+                        <div class="font-bold text-slate-800 mt-0.5">4 câu Đúng / Sai (16 ý)</div>
+                        <div class="text-xs text-slate-600 mt-0.5">Lũy tiến: 0,10 – 0,25 – 0,50 – 1,00đ</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-100">
+                        <div class="text-xs font-bold text-amber-700 uppercase">Phần III • 1,50 điểm</div>
+                        <div class="font-bold text-slate-800 mt-0.5">6 câu Trả lời ngắn</div>
+                        <div class="text-xs text-slate-600 mt-0.5">0,25đ / câu • Nhập đáp số</div>
+                    </div>
+                </div>
+
+                <!-- Quy chế phòng thi thật & chống nhìn bài -->
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-start gap-3">
+                    <span class="text-xl shrink-0">🛡️</span>
+                    <div class="text-xs sm:text-sm text-rose-950 leading-relaxed">
+                        <div class="font-bold text-rose-800">Chế độ Phòng Thi Thật (50 phút) – Tự động trộn đề độc lập</div>
+                        Mỗi thí sinh khi đăng nhập sẽ nhận một <b>Mã đề 4 chữ số riêng</b> (tự động đảo thứ tự câu hỏi, đảo đáp án A/B/C/D và đảo thứ tự 4 ý Đúng/Sai). Đáp án &amp; lời giải chi tiết chỉ hiển thị sau khi bấm <b>Nộp bài</b>.
+                    </div>
+                </div>
+
+                <!-- Thông báo khôi phục bài làm dở từ localStorage -->
+                <div id="resume-draft-banner" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs sm:text-sm text-amber-900">
+                        <div class="font-bold">💾 Phát hiện bài thi đang làm dở trên thiết bị này!</div>
+                        <div id="resume-draft-info" class="text-amber-800 mt-0.5"></div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="discardDraft()" class="px-3 py-2 rounded-xl bg-white border border-amber-300 text-amber-800 text-xs font-semibold hover:bg-amber-100 transition">
+                            Bỏ qua
+                        </button>
+                        <button type="button" onclick="resumeDraft()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition">
+                            ▶ Tiếp tục làm bài
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nhập thông tin thí sinh -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Họ và tên thí sinh <span class="text-rose-500">*</span>
+                        </label>
+                        <input id="student-name" type="text" placeholder="VD: Nguyễn Minh Anh"
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition text-slate-800 font-medium">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Lớp / Trường
+                        </label>
+                        <input id="student-class" type="text" placeholder="VD: 12A1 – Trường THPT Đắk Mil"
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition text-slate-800 font-medium">
+                    </div>
+                </div>
+
+                <!-- Nút Bắt đầu -->
+                <div class="pt-1">
+                    <button type="button" onclick="startExam()"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-base shadow-lg shadow-indigo-600/25 active:scale-[0.99] transition flex items-center justify-center gap-2">
+                        <span>🚀</span> Bắt đầu làm bài ngay (50:00)
+                    </button>
+                </div>
+
+                <!-- Dấu bản quyền Giáo viên -->
+                <div class="pt-3 border-t border-slate-100 text-center text-xs text-slate-500 font-medium">
+                    © Biên soạn &amp; thiết lập: <b class="text-slate-700">Cô Võ Thị Huyền Trang</b> • Môn Hóa học – Trường THPT Đắk Mil
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÀN HÌNH 2: PHÒNG THI THẬT (EXAM SCREEN)                              -->
+    <!-- ===================================================================== -->
+    <section id="exam-screen" class="hidden min-h-screen pb-16">
+        <!-- Sticky Header -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs no-print">
+            <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+                <!-- Thông tin thí sinh & Mã đề -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white font-extrabold flex items-center justify-center text-xs shrink-0 shadow-xs">
+                        H12
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span id="header-student-name" class="font-bold text-slate-800 text-sm truncate max-w-[140px] sm:max-w-[200px]">Thí sinh</span>
+                            <span id="header-student-class" class="hidden sm:inline-block text-xs text-slate-500 font-medium truncate max-w-[120px]"></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
+                            <span id="header-exam-code" class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono font-bold">MĐ: 0000</span>
+                            <span>•</span>
+                            <span id="header-progress-text" class="font-semibold text-slate-700">0/28 câu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đồng hồ & Công cụ -->
+                <div class="flex items-center gap-2">
+                    <!-- Đồng hồ đếm ngược 50:00 -->
+                    <div id="timer-box" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 font-mono font-bold text-sm sm:text-base text-slate-800 flex items-center gap-1.5">
+                        <span>⏱️</span>
+                        <span id="timer-display">50:00</span>
+                    </div>
+
+                    <!-- Nút Tra cứu dữ kiện đầu đề -->
+                    <button type="button" onclick="openReferenceModal()" title="Tra cứu Dữ kiện & Hằng số đầu đề"
+                        class="px-3 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <span>📚</span><span class="hidden md:inline">Tra cứu</span>
+                    </button>
+
+                    <!-- Nút Bản đồ 28 câu -->
+                    <button type="button" onclick="toggleDrawer(true)" title="Bản đồ 28 câu hỏi"
+                        class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <span>🗺️</span><span class="hidden sm:inline">Bản đồ</span>
+                    </button>
+
+                    <!-- Nút Nộp bài -->
+                    <button type="button" id="header-submit-btn" onclick="openSubmitConfirm()"
+                        class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                        Nộp bài
+                    </button>
+
+                    <!-- Nút Quay lại Phiếu điểm (chỉ hiện khi đang Xem lại bài) -->
+                    <button type="button" id="header-back-result-btn" onclick="showResultScreen()"
+                        class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                        📊 Xem Phiếu Điểm
+                    </button>
+                </div>
+            </div>
+            <!-- Thanh tiến độ -->
+            <div class="w-full h-1 bg-slate-100">
+                <div id="header-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </header>
+
+        <!-- Nội dung bài thi -->
+        <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-5 space-y-4">
+            <!-- Hộp Dữ kiện chuẩn đầu đề (giữ nguyên 100% từ file) -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-slate-800 to-slate-900 text-slate-100 text-xs sm:text-sm shadow-sm leading-relaxed">
+                <div class="font-bold text-cyan-300 mb-1 flex items-center gap-1.5">
+                    <span>📌</span> Dữ kiện chuẩn cho toàn bộ đề ôn thi:
+                </div>
+                <p>
+                    <b>Cho:</b> H = 1; &nbsp;C = 12; &nbsp;O = 16; &nbsp;Cu = 64. &nbsp;|&nbsp;
+                    <b>Hằng số Faraday:</b> F = 96 500 C/mol (n<sub>e</sub> = I&middot;t / F); &nbsp;|&nbsp;
+                    <b>V<sub>m</sub> (đkc: 25 &deg;C, 1 bar)</b> = 24,79 L/mol.
+                </p>
+            </div>
+
+            <!-- Thanh chuyển nhanh từng Phần -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <button type="button" onclick="filterPart('all')" id="tab-all" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition">
+                    Tất cả (28 câu)
+                </button>
+                <button type="button" onclick="filterPart(1)" id="tab-1" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 transition">
+                    Phần I (18 câu)
+                </button>
+                <button type="button" onclick="filterPart(2)" id="tab-2" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">
+                    Phần II (4 câu Đ/S)
+                </button>
+                <button type="button" onclick="filterPart(3)" id="tab-3" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-amber-50 transition">
+                    Phần III (6 câu Ngắn)
+                </button>
+            </div>
+
+            <!-- Danh sách câu hỏi -->
+            <div id="questions-container" class="space-y-5"></div>
+
+            <!-- Nút Nộp bài lớn ở cuối trang -->
+            <div id="bottom-submit-bar" class="pt-4 pb-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-xs no-print">
+                <div class="text-sm text-slate-600 text-center sm:text-left">
+                    Em đã hoàn thành <b id="bottom-progress-count" class="text-indigo-700">0/28</b> câu hỏi. Hãy soát lại các câu đã cắm cờ trước khi nộp bài nhé!
+                </div>
+                <button type="button" onclick="openSubmitConfirm()"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold shadow-md transition">
+                    ✅ Hoàn thành &amp; Nộp bài
+                </button>
+            </div>
+
+            <!-- Chân trang bản quyền trong phòng thi -->
+            <footer class="pt-2 pb-4 text-center text-xs text-slate-400 font-medium">
+                © Biên soạn &amp; thiết lập: <b class="text-slate-600">Cô Võ Thị Huyền Trang</b> • Môn Hóa học – Trường THPT Đắk Mil
+            </footer>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÀN HÌNH 3: PHIẾU BÁO ĐIỂM & PHÂN TÍCH KẾT QUẢ (RESULT SCREEN)        -->
+    <!-- ===================================================================== -->
+    <section id="result-screen" class="hidden min-h-screen py-6 sm:py-10 px-3 sm:px-6 bg-gradient-to-br from-slate-50 via-indigo-50/40 to-emerald-50/40">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden print-card">
+                <!-- Header Phiếu Điểm -->
+                <div class="bg-gradient-to-r from-indigo-800 via-blue-800 to-teal-800 text-white p-6 sm:p-8 text-center relative">
+                    <div class="text-xs uppercase tracking-widest text-cyan-200 font-semibold">
+                        Đề Ôn Thi Học Kì I • Môn Hóa Học 12 (Kết Nối Tri Thức • NH 2026 – 2027)
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">PHIẾU BÁO ĐIỂM KẾT QUẢ</h2>
+                    <div class="text-xs sm:text-sm text-indigo-100 mt-1.5 font-medium">
+                        Biên soạn &amp; thiết lập: <b class="text-white">Cô Võ Thị Huyền Trang</b> • Trường THPT Đắk Mil
+                    </div>
+                    <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 px-5 py-2.5 rounded-2xl bg-white/15 backdrop-blur-xs text-sm">
+                        <span>👤 Thí sinh: <b id="res-name">---</b></span>
+                        <span>🏫 Lớp: <b id="res-class">---</b></span>
+                        <span>🔖 Mã đề: <b id="res-exam-code" class="font-mono">---</b></span>
+                        <span>⏱️ Thời gian: <b id="res-time">---</b></span>
+                    </div>
+                </div>
+
+                <!-- Tổng điểm & Xếp loại -->
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-200">
+                        <div class="flex items-center gap-5">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex flex-col items-center justify-center shadow-lg shadow-indigo-600/25 shrink-0">
+                                <span class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Tổng điểm</span>
+                                <span id="res-total-score" class="text-3xl sm:text-4xl font-extrabold mt-0.5">0,00</span>
+                                <span class="text-xs text-indigo-200">/ 10,00</span>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Xếp loại</div>
+                                <div id="res-rank-badge" class="inline-block mt-1 px-4 py-1.5 rounded-xl font-extrabold text-lg bg-emerald-100 text-emerald-800">
+                                    Xuất sắc
+                                </div>
+                                <p id="res-rank-comment" class="text-sm text-slate-600 mt-2 max-w-md leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- Các nút hành động nhanh -->
+                        <div class="flex flex-wrap justify-center md:justify-end gap-2.5 no-print">
+                            <button type="button" onclick="window.print()"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition flex items-center gap-1.5">
+                                🖨️ In / Lưu PDF
+                            </button>
+                            <button type="button" onclick="enterReviewMode()"
+                                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-xs transition flex items-center gap-1.5">
+                                🔍 Xem lại &amp; Lời giải 28 câu
+                            </button>
+                            <button type="button" onclick="resetToStart()"
+                                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition flex items-center gap-1.5">
+                                🔄 Lượt thi mới (Đảo đề)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng phân tích điểm từng Phần -->
+                    <div class="mt-6">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 flex items-center gap-2">
+                            <span>📊</span> Chi tiết điểm số theo 3 Phần (Chuẩn Bộ GD&amp;ĐT)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+                                <div class="text-xs font-bold text-indigo-700 uppercase">Phần I • Nhiều lựa chọn</div>
+                                <div class="mt-1 flex items-baseline justify-between">
+                                    <span id="res-p1-score" class="text-2xl font-extrabold text-indigo-900">0,00</span>
+                                    <span class="text-xs font-semibold text-indigo-600">/ 4,50 điểm</span>
+                                </div>
+                                <div id="res-p1-detail" class="text-xs text-slate-600 mt-1.5">Đúng 0/18 câu</div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                                <div class="text-xs font-bold text-emerald-700 uppercase">Phần II • Đúng / Sai</div>
+                                <div class="mt-1 flex items-baseline justify-between">
+                                    <span id="res-p2-score" class="text-2xl font-extrabold text-emerald-900">0,00</span>
+                                    <span class="text-xs font-semibold text-emerald-600">/ 4,00 điểm</span>
+                                </div>
+                                <div id="res-p2-detail" class="text-xs text-slate-600 mt-1.5 space-y-0.5"></div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                                <div class="text-xs font-bold text-amber-700 uppercase">Phần III • Trả lời ngắn</div>
+                                <div class="mt-1 flex items-baseline justify-between">
+                                    <span id="res-p3-score" class="text-2xl font-extrabold text-amber-900">0,00</span>
+                                    <span class="text-xs font-semibold text-amber-600">/ 1,50 điểm</span>
+                                </div>
+                                <div id="res-p3-detail" class="text-xs text-slate-600 mt-1.5">Đúng 0/6 câu</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phân tích Ma trận Mức độ nhận thức (15 Biết - 14 Hiểu - 11 Vận dụng) -->
+                    <div class="mt-6">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 flex items-center gap-2">
+                            <span>📈</span> Mức độ đạt được theo Ma trận (37,5% Biết – 35,0% Hiểu – 27,5% Vận dụng)
+                        </h3>
+                        <div id="res-level-analysis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <!-- Phân tích Điểm mạnh / Điểm yếu theo 5 Chương -->
+                    <div class="mt-6">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 flex items-center gap-2">
+                            <span>🎯</span> Phân tích Điểm mạnh / Điểm yếu theo 5 Chương Học kì I
+                        </h3>
+                        <div id="res-topic-analysis" class="space-y-3"></div>
+                        <div id="res-study-plan" class="mt-4 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 text-sm text-indigo-950 leading-relaxed"></div>
+                    </div>
+
+                    <!-- Dấu bản quyền trên Phiếu Báo Điểm (hiển thị cả khi in / lưu PDF) -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>© Biên soạn &amp; thiết lập: <b class="text-slate-700">Cô Võ Thị Huyền Trang</b></span>
+                        <span class="font-semibold text-indigo-700">Môn Hóa học – Trường THPT Đắk Mil</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER BẢN ĐỒ 28 CÂU HỎI                                              -->
+    <!-- ===================================================================== -->
+    <div id="map-drawer-overlay" onclick="toggleDrawer(false)" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs transition-opacity no-print"></div>
+    <aside id="map-drawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[90vw] bg-white shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col no-print">
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div>
+                <h3 class="font-extrabold text-slate-800 text-base">🗺️ Bản đồ 28 câu hỏi</h3>
+                <p class="text-xs text-slate-500">Bấm vào số câu để chuyển nhanh</p>
+            </div>
+            <button type="button" onclick="toggleDrawer(false)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold">✕</button>
+        </div>
+
+        <div class="p-4 overflow-y-auto flex-1 space-y-5">
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-indigo-600 inline-block"></span> Đã làm</div>
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Chưa làm</div>
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Cắm cờ xem lại</div>
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Đúng (sau chấm)</div>
+            </div>
+
+            <div>
+                <div class="text-xs font-bold uppercase text-indigo-700 mb-2">Phần I: Nhiều lựa chọn (18 câu)</div>
+                <div id="drawer-grid-p1" class="grid grid-cols-6 gap-2"></div>
+            </div>
+            <div>
+                <div class="text-xs font-bold uppercase text-emerald-700 mb-2">Phần II: Đúng / Sai (4 câu)</div>
+                <div id="drawer-grid-p2" class="grid grid-cols-4 gap-2"></div>
+            </div>
+            <div>
+                <div class="text-xs font-bold uppercase text-amber-700 mb-2">Phần III: Trả lời ngắn (6 câu)</div>
+                <div id="drawer-grid-p3" class="grid grid-cols-6 gap-2"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL TRA CỨU DỮ KIỆN ĐẦU ĐỀ                                         -->
+    <!-- ===================================================================== -->
+    <div id="reference-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs no-print">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-indigo-700 to-teal-700 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-lg">📚 Tra Cứu Dữ Kiện Đầu Đề</h3>
+                    <p class="text-xs text-cyan-100">Thông số được phép sử dụng trong Phòng Thi Thật</p>
+                </div>
+                <button type="button" onclick="closeModal('reference-modal')" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 text-sm">
+                <div>
+                    <div class="text-xs font-bold uppercase text-slate-500 mb-2">Nguyên tử khối (amu)</div>
+                    <div class="grid grid-cols-4 gap-2.5 text-center text-xs">
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b class="text-base text-indigo-800">H</b><br><span class="text-slate-600">1</span></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b class="text-base text-indigo-800">C</b><br><span class="text-slate-600">12</span></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b class="text-base text-indigo-800">O</b><br><span class="text-slate-600">16</span></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b class="text-base text-indigo-800">Cu</b><br><span class="text-slate-600">64</span></div>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950 font-medium space-y-1.5">
+                    <div><b>Hằng số Faraday:</b> F = <b>96 500 C/mol</b> (n<sub>e</sub> = I&middot;t / F).</div>
+                    <div><b>Thể tích mol khí ở điều kiện chuẩn (25 &deg;C, 1 bar):</b> V<sub>m</sub> = <b>24,79 L/mol</b>.</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
+                    🔒 Tủ bí kíp lý thuyết đang được khóa trong <b>Phòng Thi Thật</b>. Sau khi nộp bài, em sẽ xem được đầy đủ lời giải chi tiết và mẹo giải nhanh cho tất cả 28 câu!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL XÁC NHẬN NỘP BÀI                                                -->
+    <!-- ===================================================================== -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">📝</div>
+                <div>
+                    <h3 class="font-extrabold text-slate-800 text-lg">Xác nhận nộp bài?</h3>
+                    <p class="text-xs text-slate-500">Hệ thống sẽ chấm điểm và hiện kết quả ngay</p>
+                </div>
+            </div>
+            <div id="submit-summary-text" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed"></div>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button type="button" onclick="closeModal('submit-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    Quay lại kiểm tra
+                </button>
+                <button type="button" onclick="finalizeExam(false)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xs transition">
+                    Nộp bài ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL GÓC GIÁO VIÊN (MÃ PIN: 1111)                                    -->
+    <!-- ===================================================================== -->
+    <div id="teacher-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs no-print">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-lg">👩‍🏫 Góc Giáo Viên – Bảng Điểm Lớp (Hóa 12 – HK1)</h3>
+                    <p class="text-xs text-slate-300">Cô Võ Thị Huyền Trang • Môn Hóa học – Trường THPT Đắk Mil</p>
+                </div>
+                <button type="button" onclick="closeModal('teacher-modal')" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 font-bold">✕</button>
+            </div>
+
+            <!-- Màn hình nhập PIN -->
+            <div id="teacher-pin-view" class="p-6 sm:p-8 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">🔐</div>
+                <div>
+                    <h4 class="font-bold text-slate-800 text-base">Nhập mã PIN Giáo viên</h4>
+                    <p class="text-xs text-slate-500 mt-1">Mã PIN mặc định: <b class="text-indigo-700">1111</b></p>
+                </div>
+                <div class="max-w-xs mx-auto flex gap-2">
+                    <input id="teacher-pin-input" type="password" maxlength="8" placeholder="Nhập PIN..."
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-center font-mono font-bold tracking-widest">
+                    <button type="button" onclick="verifyTeacherPin()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+                        Mở khóa
+                    </button>
+                </div>
+                <div id="teacher-pin-error" class="hidden text-xs font-semibold text-rose-600">Mã PIN không chính xác! Vui lòng thử lại.</div>
+            </div>
+
+            <!-- Bảng điểm đã mở khóa -->
+            <div id="teacher-dashboard-view" class="hidden p-5 overflow-y-auto space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-sm text-slate-600">
+                        Tổng số lượt nộp bài đã lưu: <b id="teacher-total-count" class="text-indigo-700">0</b>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="exportTeacherCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            📥 Xuất Excel (CSV)
+                        </button>
+                        <button type="button" onclick="clearTeacherHistory()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                            🗑️ Xóa lịch sử
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-slate-100 text-slate-700 font-bold">
+                            <tr>
+                                <th class="p-3">#</th>
+                                <th class="p-3">Họ và tên</th>
+                                <th class="p-3">Lớp</th>
+                                <th class="p-3 text-center">Mã đề</th>
+                                <th class="p-3 text-center">P.I</th>
+                                <th class="p-3 text-center">P.II</th>
+                                <th class="p-3 text-center">P.III</th>
+                                <th class="p-3 text-center">Tổng</th>
+                                <th class="p-3">Thời điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-history-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT ENGINE                                                     -->
+    <!-- ===================================================================== -->
+    <script>
+        // Helper hiển thị thế điện cực chuẩn E° đẹp
+        const e0 = (pair) => `E<sup>&deg;</sup><sub>${pair}</sub>`;
+
+        // =========================================================================
+        // 1. NGÂN HÀNG ĐỀ ÔN THI HK1 HÓA HỌC 12 (KNTT) – 100% TỪ FILE GỐC
+        // =========================================================================
+        const EXAM_DATA = [
+            // ==================== PHẦN I: 18 CÂU NHIỀU LỰA CHỌN ====================
+            {
+                id: 1, part: 1, level: "NB", topic: "Chương I. Ester – Lipid",
+                question: "Công thức cấu tạo thu gọn của ethyl acetate (ester có mùi thơm dịu, dùng làm dung môi sơn) là",
+                options: [
+                    "CH<sub>3</sub>COOCH<sub>3</sub>.",
+                    "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.",
+                    "C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>.",
+                    "HCOOC<sub>2</sub>H<sub>5</sub>."
+                ],
+                answer: 1,
+                explanation: "Tên ester gồm tên gốc hydrocarbon của alcohol (ethyl: &ndash;C<sub>2</sub>H<sub>5</sub>) + tên gốc acid tương ứng (acetate: CH<sub>3</sub>COO&ndash;). Vậy ethyl acetate là <b>CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub></b>.",
+                tip: "Đọc ngược khi viết công thức: <b>ethyl</b> (&ndash;C<sub>2</sub>H<sub>5</sub>) ở sau, <b>acetate</b> (CH<sub>3</sub>COO&ndash;) ở trước."
+            },
+            {
+                id: 2, part: 1, level: "VD", topic: "Chương I. Ester – Lipid",
+                question: "Đun nóng hoàn toàn ester X (C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>) với dung dịch NaOH dư, thu được muối sodium propionate (C<sub>2</sub>H<sub>5</sub>COONa) và alcohol Y. Tên gọi của ester X là",
+                options: ["methyl propionate.", "ethyl acetate.", "propyl formate.", "methyl acetate."],
+                answer: 0,
+                explanation: "Thu được muối C<sub>2</sub>H<sub>5</sub>COONa (3C) &rArr; gốc acid của X là C<sub>2</sub>H<sub>5</sub>COO&ndash; (3C). Tổng số C của X là 4 nên gốc alcohol còn lại là &ndash;CH<sub>3</sub> (1C).<br>&rArr; X là C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>, tên gọi là <b>methyl propionate</b>.",
+                tip: "Bảo toàn số nguyên tử C: 4C &minus; 3C (propionate) = 1C (methyl) &rarr; <b>methyl propionate</b>."
+            },
+            {
+                id: 3, part: 1, level: "NB", topic: "Chương II. Carbohydrate",
+                question: "Carbohydrate nào sau đây thuộc loại disaccharide?",
+                options: ["Glucose.", "Fructose.", "Saccharose.", "Tinh bột."],
+                answer: 2,
+                explanation: "• Monosaccharide: Glucose, Fructose.<br>• <b>Disaccharide: Saccharose</b> (và maltose, CTPT C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>).<br>• Polysaccharide: Tinh bột, Cellulose.",
+                tip: "Nhớ nhanh 3 nhóm: Mono (Glu, Fruc) &bull; Di (Sac, Mal) &bull; Poly (Tinh bột, Cell)."
+            },
+            {
+                id: 4, part: 1, level: "NB", topic: "Chương II. Carbohydrate",
+                question: "Công thức phân tử của cellulose (thành phần chính của sợi bông, gỗ) là",
+                options: [
+                    "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>.",
+                    "C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>.",
+                    "(C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)<sub>n</sub>.",
+                    "(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>."
+                ],
+                answer: 3,
+                explanation: "Cellulose (và tinh bột) là polysaccharide cấu tạo từ các đơn vị &beta;-glucose (hoặc &alpha;-glucose) nối với nhau qua liên kết glycoside (tách nước), có công thức phân tử <b>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></b>.",
+                tip: "Chú ý bẫy (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)<sub>n</sub>: khi trùng ngưng tách H<sub>2</sub>O nên còn <b>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></b>."
+            },
+            {
+                id: 5, part: 1, level: "VD", topic: "Chương II. Carbohydrate",
+                question: "Trong sản xuất cồn sinh học theo sơ đồ: Tinh bột &rarr; X &rarr; Y + CO<sub>2</sub> (xúc tác enzyme). Nhận định nào sau đây đúng về X và Y?",
+                options: [
+                    "X là saccharose, không có phản ứng tráng bạc với thuốc thử Tollens.",
+                    "X là glucose, hòa tan Cu(OH)<sub>2</sub> ở nhiệt độ thường tạo dung dịch màu xanh lam.",
+                    "Y là acetic acid, làm quỳ tím chuyển sang màu đỏ.",
+                    "X là fructose, làm mất màu nước bromine ở điều kiện thường."
+                ],
+                answer: 1,
+                explanation: "Sơ đồ sản xuất cồn sinh học: Tinh bột &rarr; <b>X (Glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</b> &rarr; <b>Y (Ethanol, C<sub>2</sub>H<sub>5</sub>OH)</b> + CO<sub>2</sub>.<br>Glucose có nhiều nhóm &ndash;OH kề nhau nên <b>hòa tan Cu(OH)<sub>2</sub> ở nhiệt độ thường tạo dung dịch phức màu xanh lam</b>.",
+                tip: "Thủy phân tinh bột luôn ra <b>glucose</b>; lên men rượu glucose luôn ra <b>ethanol + CO<sub>2</sub></b>."
+            },
+            {
+                id: 6, part: 1, level: "NB", topic: "Chương III. Hợp chất chứa nitrogen",
+                question: "Amine nào sau đây thuộc loại amine bậc hai?",
+                options: [
+                    "CH<sub>3</sub>NH<sub>2</sub>.",
+                    "C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>.",
+                    "CH<sub>3</sub>NHCH<sub>3</sub>.",
+                    "(CH<sub>3</sub>)<sub>3</sub>N."
+                ],
+                answer: 2,
+                explanation: "Bậc của amine bằng số nguyên tử H trong phân tử NH<sub>3</sub> bị thay thế bởi gốc hydrocarbon:<br>• Bậc 1 (R&ndash;NH<sub>2</sub>): CH<sub>3</sub>NH<sub>2</sub>, C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>.<br>• <b>Bậc 2 (R&ndash;NH&ndash;R'): CH<sub>3</sub>NHCH<sub>3</sub></b>.<br>• Bậc 3 (R<sub>3</sub>N): (CH<sub>3</sub>)<sub>3</sub>N.",
+                tip: "Đếm nhanh số H gắn với N: &ndash;NH<sub>2</sub> (bậc 1); &ndash;NH&ndash; (bậc 2); &ndash;N&lt; (bậc 3)."
+            },
+            {
+                id: 7, part: 1, level: "TH", topic: "Chương III. Hợp chất chứa nitrogen",
+                question: "Dung dịch chất nào sau đây làm quỳ tím chuyển sang màu xanh?",
+                options: ["Lysine.", "Glycine.", "Aniline.", "Glutamic acid."],
+                answer: 0,
+                explanation: "• <b>Lysine</b> có 2 nhóm &ndash;NH<sub>2</sub> và 1 nhóm &ndash;COOH &rArr; tính base trội hơn &rArr; <b>làm quỳ tím hóa xanh</b>.<br>• Glycine (1 &ndash;NH<sub>2</sub>, 1 &ndash;COOH) và Aniline (base rất yếu): không đổi màu quỳ tím.<br>• Glutamic acid (1 &ndash;NH<sub>2</sub>, 2 &ndash;COOH): làm quỳ tím hóa đỏ.",
+                tip: "Nhớ bộ 3 kinh điển: <b>Lysine (xanh)</b> &bull; Glycine/Aniline (không đổi) &bull; Glutamic acid (đỏ)."
+            },
+            {
+                id: 8, part: 1, level: "NB", topic: "Chương IV. Polymer và vật liệu polymer",
+                question: "Polymer nào sau đây thuộc loại polymer thiên nhiên?",
+                options: [
+                    "Polyethylene (PE).",
+                    "Poly(vinyl chloride) (PVC).",
+                    "Tơ nylon-6,6.",
+                    "Tinh bột."
+                ],
+                answer: 3,
+                explanation: "<b>Tinh bột</b> (cùng cellulose, tơ tằm, cao su thiên nhiên) có sẵn trong tự nhiên nên là <b>polymer thiên nhiên</b>. PE, PVC, tơ nylon-6,6 đều là polymer tổng hợp.",
+                tip: "Polymer thiên nhiên lấy trực tiếp từ thực vật/động vật: tinh bột, cellulose, tơ tằm, len..."
+            },
+            {
+                id: 9, part: 1, level: "NB", topic: "Chương IV. Polymer và vật liệu polymer",
+                question: "Monomer dùng để tổng hợp poly(vinyl chloride) (PVC) bằng phản ứng trùng hợp là",
+                options: [
+                    "CH<sub>2</sub>=CH<sub>2</sub>.",
+                    "CH<sub>2</sub>=CH&ndash;Cl.",
+                    "CH<sub>2</sub>=CH&ndash;CN.",
+                    "C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>."
+                ],
+                answer: 1,
+                explanation: "Poly(vinyl chloride) (PVC) được tổng hợp từ phản ứng trùng hợp monomer <b>vinyl chloride: CH<sub>2</sub>=CH&ndash;Cl</b>.",
+                tip: "Bỏ chữ \"poly\" đi là ra tên monomer: vinyl chloride = CH<sub>2</sub>=CH&ndash;Cl."
+            },
+            {
+                id: 10, part: 1, level: "NB", topic: "Chương IV. Polymer và vật liệu polymer",
+                question: "Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?",
+                options: ["Polypropylene (PP).", "Polystyrene (PS).", "Nylon-6,6.", "Cao su buna."],
+                answer: 2,
+                explanation: "<b>Nylon-6,6</b> được điều chế bằng phản ứng <b>trùng ngưng</b> giữa hexamethylenediamine và adipic acid (tách phân tử nhỏ H<sub>2</sub>O). Còn PP, PS, cao su buna đều điều chế bằng phản ứng trùng hợp.",
+                tip: "Các tơ polyamide (nylon-6,6, nylon-6) và polyester (lapsan/PET) đều điều chế bằng <b>trùng ngưng</b>."
+            },
+            {
+                id: 11, part: 1, level: "VD", topic: "Chương IV. Polymer và vật liệu polymer",
+                question: "Để giảm thiểu ô nhiễm rác thải nhựa trong đời sống hằng ngày, biện pháp nào sau đây <b>không</b> phù hợp?",
+                options: [
+                    "Tái sử dụng đồ nhựa an toàn và phân loại rác thải nhựa để tái chế.",
+                    "Hạn chế sử dụng túi nylon, hộp xốp dùng một lần.",
+                    "Tăng cường sử dụng vật liệu phân hủy sinh học thân thiện môi trường.",
+                    "Đốt rác thải nhựa PVC ngoài trời để tiêu hủy nhanh."
+                ],
+                answer: 3,
+                explanation: "<b>Đốt rác thải nhựa PVC ngoài trời</b> sinh ra khí độc HCl, dioxin và khói bụi độc hại gây ô nhiễm không khí nghiêm trọng và ảnh hưởng xấu đến sức khỏe con người, do đó biện pháp này không phù hợp.",
+                tip: "Nhựa PVC chứa nguyên tố Cl &rarr; đốt cháy tạo khí độc HCl và dioxin cực kỳ nguy hiểm!"
+            },
+            {
+                id: 12, part: 1, level: "NB", topic: "Chương V. Pin điện và điện phân",
+                question: "Kí hiệu đúng của cặp oxi hóa – khử gồm ion Fe<sup>3+</sup> và ion Fe<sup>2+</sup> là",
+                options: [
+                    "Fe<sup>3+</sup>/Fe<sup>2+</sup>.",
+                    "Fe<sup>2+</sup>/Fe<sup>3+</sup>.",
+                    "Fe<sup>3+</sup>/Fe.",
+                    "Fe/Fe<sup>2+</sup>."
+                ],
+                answer: 0,
+                explanation: "Theo quy ước IUPAC, cặp oxi hóa – khử luôn viết theo dạng <b>Dạng oxi hóa / Dạng khử</b> (số oxi hóa cao hơn đứng trước). Do đó kí hiệu đúng là <b>Fe<sup>3+</sup>/Fe<sup>2+</sup></b>.",
+                tip: "Nhớ câu thần chú: <b>Oxi hóa đứng trước / Khử đứng sau</b> (số oxi hóa lớn / nhỏ)."
+            },
+            {
+                id: 13, part: 1, level: "VD", topic: "Chương V. Pin điện và điện phân",
+                question: `Cho ${e0("Zn<sup>2+</sup>/Zn")} = &minus;0,762 V và ${e0("Ag<sup>+</sup>/Ag")} = +0,799 V. Sức điện động chuẩn của pin Galvani Zn&ndash;Ag bằng`,
+                options: ["0,037 V.", "1,102 V.", "1,561 V.", "0,762 V."],
+                answer: 2,
+                explanation: `Sức điện động chuẩn của pin Galvani:<br>${e0("pin")} = ${e0("cathode")} &minus; ${e0("anode")} = ${e0("Ag<sup>+</sup>/Ag")} &minus; ${e0("Zn<sup>2+</sup>/Zn")} = (+0,799) &minus; (&minus;0,762) = <b>1,561 V</b>.`,
+                tip: "Công thức bất bại: E&deg;<sub>pin</sub> = E&deg;<sub>lớn</sub> &minus; E&deg;<sub>nhỏ</sub> (cẩn thận dấu trừ của số âm: trừ âm thành cộng!)."
+            },
+            {
+                id: 14, part: 1, level: "NB", topic: "Chương V. Pin điện và điện phân",
+                question: "Trong quá trình hoạt động của pin Galvani Zn&ndash;Cu, tại cực âm (anode) xảy ra quá trình nào sau đây?",
+                options: [
+                    "Cu<sup>2+</sup> + 2e &rarr; Cu.",
+                    "Zn &rarr; Zn<sup>2+</sup> + 2e.",
+                    "Zn<sup>2+</sup> + 2e &rarr; Zn.",
+                    "Cu &rarr; Cu<sup>2+</sup> + 2e."
+                ],
+                answer: 1,
+                explanation: "Trong pin Galvani Zn&ndash;Cu, Zn có thế điện cực nhỏ hơn nên là cực âm (anode), tại đây xảy ra quá trình <b>oxi hóa kim loại Zn</b>: <b>Zn &rarr; Zn<sup>2+</sup> + 2e</b>.",
+                tip: "Luôn nhớ: <b>Anode = Oxi hóa</b> (nhường e); <b>Cathode = Khử</b> (nhận e)."
+            },
+            {
+                id: 15, part: 1, level: "NB", topic: "Chương V. Pin điện và điện phân",
+                question: "Trong công nghiệp, kim loại nào sau đây được sản xuất bằng phương pháp điện phân nóng chảy hợp chất ion của nó?",
+                options: ["Cu.", "Ag.", "Fe.", "Al."],
+                answer: 3,
+                explanation: "Các kim loại hoạt động hóa học mạnh (IA, IIA và <b>Al</b>) được sản xuất trong công nghiệp bằng phương pháp <b>điện phân nóng chảy</b> (điện phân nóng chảy Al<sub>2</sub>O<sub>3</sub> trong cryolite).",
+                tip: "Nhóm kim loại điều chế bằng điện phân nóng chảy: K, Na, Ca, Mg, <b>Al</b>."
+            },
+            {
+                id: 16, part: 1, level: "TH", topic: "Chương V. Pin điện và điện phân",
+                question: "Khi mạ một lớp nickel (Ni) lên một chiếc thìa sắt bằng phương pháp điện phân dung dịch NiSO<sub>4</sub>, cách bố trí điện cực nào đúng?",
+                options: [
+                    "Anode là thanh nickel, cathode là chiếc thìa sắt.",
+                    "Anode là chiếc thìa sắt, cathode là thanh nickel.",
+                    "Cả anode và cathode đều là thanh than chì.",
+                    "Anode là thanh than chì, cathode là thanh nickel."
+                ],
+                answer: 0,
+                explanation: "Trong kĩ thuật mạ điện:<br>• Vật cần mạ (<b>chiếc thìa sắt</b>) luôn được gắn vào cực âm (<b>cathode</b>) để ion Ni<sup>2+</sup> bị khử bám lên bề mặt.<br>• Thanh kim loại dùng để mạ (<b>thanh nickel</b>) gắn vào cực dương (<b>anode</b>) để tan dần bổ sung ion Ni<sup>2+</sup>.",
+                tip: "Mẹo nhớ mạ điện: <b>Cần mạ gắn Cathode</b> (cùng chữ C); Kim loại mạ gắn Anode!"
+            },
+            {
+                id: 17, part: 1, level: "VD", topic: "Chương V. Pin điện và điện phân",
+                question: `Cho ${e0("Fe<sup>2+</sup>/Fe")} = &minus;0,440 V; ${e0("Cu<sup>2+</sup>/Cu")} = +0,340 V; ${e0("Fe<sup>3+</sup>/Fe<sup>2+</sup>")} = +0,771 V; ${e0("Ag<sup>+</sup>/Ag")} = +0,799 V. Ở điều kiện chuẩn, phản ứng nào sau đây <b>không</b> tự xảy ra?`,
+                options: [
+                    "Fe + Cu<sup>2+</sup> &rarr; Fe<sup>2+</sup> + Cu.",
+                    "Cu + 2Fe<sup>3+</sup> &rarr; Cu<sup>2+</sup> + 2Fe<sup>2+</sup>.",
+                    "Ag + Fe<sup>3+</sup> &rarr; Ag<sup>+</sup> + Fe<sup>2+</sup>.",
+                    "Fe<sup>2+</sup> + Ag<sup>+</sup> &rarr; Fe<sup>3+</sup> + Ag."
+                ],
+                answer: 2,
+                explanation: `Theo quy tắc alpha (dãy thế điện cực tăng dần): Fe<sup>2+</sup>/Fe (&minus;0,440) &lt; Cu<sup>2+</sup>/Cu (+0,340) &lt; Fe<sup>3+</sup>/Fe<sup>2+</sup> (+0,771) &lt; Ag<sup>+</sup>/Ag (+0,799).<br>Do ${e0("Ag<sup>+</sup>/Ag")} &gt; ${e0("Fe<sup>3+</sup>/Fe<sup>2+</sup>")} nên Ag<sup>+</sup> oxi hóa được Fe<sup>2+</sup> thành Fe<sup>3+</sup>; phản ứng ngược lại <b>Ag + Fe<sup>3+</sup> &rarr; Ag<sup>+</sup> + Fe<sup>2+</sup> không tự xảy ra</b>.`,
+                tip: "Phản ứng tự xảy ra khi: E&deg;<sub>chất oxi hóa</sub> &gt; E&deg;<sub>chất khử</sub>. Ở phản ứng C có +0,771 &lt; +0,799 &rArr; Không xảy ra!"
+            },
+            {
+                id: 18, part: 1, level: "TH", topic: "Chương V. Pin điện và điện phân",
+                question: "Khi điện phân dung dịch NaCl bão hòa không có màng ngăn với điện cực than chì để tự điều chế nước Javel, dung dịch sau điện phân tẩy màu được cánh hoa hồng chủ yếu nhờ tạo thành chất nào sau đây?",
+                options: ["NaOH.", "NaClO.", "HCl.", "H<sub>2</sub>."],
+                answer: 1,
+                explanation: "Khi không có màng ngăn, khí Cl<sub>2</sub> (sinh ra ở anode) phản ứng ngay với dung dịch NaOH (sinh ra ở cathode): Cl<sub>2</sub> + 2NaOH &rarr; NaCl + <b>NaClO</b> + H<sub>2</sub>O.<br>Ion ClO<sup>&minus;</sup> trong <b>NaClO</b> có tính oxi hóa mạnh giúp tẩy màu cánh hoa hồng.",
+                tip: "Thành phần tẩy màu chính của nước Javel luôn là <b>NaClO</b> (sodium hypochlorite)."
+            },
+
+            // ==================== PHẦN II: 4 CÂU ĐÚNG / SAI (16 Ý) ====================
+            {
+                id: 19, part: 2, level: "VD", topic: "Chương III. Hợp chất chứa nitrogen",
+                question: "Xét amino acid alanine (H<sub>2</sub>N&ndash;CH(CH<sub>3</sub>)&ndash;COOH) và tripeptide Gly&ndash;Ala&ndash;Val (tạo bởi glycine, alanine và valine):",
+                statements: [
+                    {
+                        origKey: "a", level: "NB", topic: "Chương III. Hợp chất chứa nitrogen",
+                        text: "Alanine là một &alpha;-amino acid, ở điều kiện thường tồn tại ở thể rắn, dạng tinh thể không màu và dễ tan trong nước.",
+                        answer: true,
+                        explanation: "<b>Đúng (Biết).</b> Alanine có nhóm &ndash;NH<sub>2</sub> gắn ở vị trí carbon &alpha;, tồn tại chủ yếu ở dạng ion lưỡng cực nên là chất rắn kết tinh không màu, dễ tan trong nước."
+                    },
+                    {
+                        origKey: "b", level: "TH", topic: "Chương III. Hợp chất chứa nitrogen",
+                        text: "Trong phân tử tripeptide Gly&ndash;Ala&ndash;Val có chứa 3 liên kết peptide (&ndash;CO&ndash;NH&ndash;).",
+                        answer: false,
+                        explanation: "<b>Sai (Hiểu).</b> Tripeptide tạo từ 3 đơn vị &alpha;-amino acid nên chỉ chứa 3 &minus; 1 = <b>2 liên kết peptide</b> (Gly&ndash;Ala và Ala&ndash;Val)."
+                    },
+                    {
+                        origKey: "c", level: "TH", topic: "Chương III. Hợp chất chứa nitrogen",
+                        text: "Dung dịch tripeptide Gly&ndash;Ala&ndash;Val tác dụng với Cu(OH)<sub>2</sub> trong môi trường kiềm tạo hợp chất màu tím đặc trưng.",
+                        answer: true,
+                        explanation: "<b>Đúng (Hiểu).</b> Các peptide từ tripeptide trở lên (có từ 2 liên kết peptide trở lên) đều cho phản ứng màu biuret với Cu(OH)<sub>2</sub>/OH<sup>&minus;</sup> tạo phức màu tím đặc trưng."
+                    },
+                    {
+                        origKey: "d", level: "VD", topic: "Chương III. Hợp chất chứa nitrogen",
+                        text: "Thủy phân hoàn toàn 1 mol Gly&ndash;Ala&ndash;Val trong dung dịch NaOH dư cần dùng tối đa 2 mol NaOH.",
+                        answer: false,
+                        explanation: "<b>Sai (Vận dụng).</b> Gly, Ala và Val đều chỉ có 1 nhóm &ndash;COOH &rArr; thủy phân hoàn toàn 1 mol tripeptide Gly&ndash;Ala&ndash;Val trong dung dịch NaOH dư cần tối đa <b>3 mol NaOH</b> (tạo 3 muối và 1 mol H<sub>2</sub>O)."
+                    }
+                ]
+            },
+            {
+                id: 20, part: 2, level: "TH", topic: "Chương IV. Polymer và vật liệu polymer",
+                question: "Một nhóm học sinh tìm hiểu quy trình sản xuất và khảo sát tính chất của một số vật liệu polymer thông dụng gồm nhựa PE, tơ nylon-6,6 và cao su lưu hóa:",
+                statements: [
+                    {
+                        origKey: "a", level: "NB", topic: "Chương IV. Polymer và vật liệu polymer",
+                        text: "Nhựa PE (polyethylene) thuộc loại chất dẻo mạch không phân nhánh, còn cao su lưu hóa có cấu tạo mạch mạng không gian.",
+                        answer: true,
+                        explanation: "<b>Đúng (Biết).</b> PE có cấu tạo mạch không phân nhánh; cao su lưu hóa có các cầu nối disulfide (&ndash;S&ndash;S&ndash;) nối các mạch cao su tạo thành mạng không gian."
+                    },
+                    {
+                        origKey: "b", level: "NB", topic: "Chương IV. Polymer và vật liệu polymer",
+                        text: "Tơ nylon-6,6 thuộc loại tơ tổng hợp (nhóm polyamide), được tổng hợp từ hexamethylenediamine và adipic acid.",
+                        answer: true,
+                        explanation: "<b>Đúng (Biết).</b> Tơ nylon-6,6 được điều chế bằng phản ứng trùng ngưng giữa H<sub>2</sub>N[CH<sub>2</sub>]<sub>6</sub>NH<sub>2</sub> (6C) và HOOC[CH<sub>2</sub>]<sub>4</sub>COOH (6C)."
+                    },
+                    {
+                        origKey: "c", level: "TH", topic: "Chương IV. Polymer và vật liệu polymer",
+                        text: "Khi ngâm tơ nylon-6,6 trong dung dịch NaOH đặc nóng hoặc H<sub>2</sub>SO<sub>4</sub> đặc nóng, tơ bị thủy phân giảm độ bền nên tránh giặt vải nylon với xà phòng có độ kiềm quá cao.",
+                        answer: true,
+                        explanation: "<b>Đúng (Hiểu).</b> Tơ nylon-6,6 chứa nhiều liên kết amide (&ndash;CO&ndash;NH&ndash;) kém bền, dễ bị thủy phân trong môi trường acid mạnh hoặc kiềm mạnh."
+                    },
+                    {
+                        origKey: "d", level: "TH", topic: "Chương IV. Polymer và vật liệu polymer",
+                        text: "Khi lưu hóa cao su thiên nhiên bằng lưu huỳnh, cầu nối &ndash;S&ndash;S&ndash; làm cao su lưu hóa kém đàn hồi hơn và dễ tan trong xăng hơn cao su chưa lưu hóa.",
+                        answer: false,
+                        explanation: "<b>Sai (Hiểu).</b> Ngược lại: các cầu nối &ndash;S&ndash;S&ndash; tạo cấu trúc mạng không gian giúp cao su lưu hóa <b>đàn hồi tốt hơn, bền nhiệt hơn, chịu mài mòn tốt hơn và khó tan trong các dung môi hữu cơ (xăng) hơn</b> cao su chưa lưu hóa."
+                    }
+                ]
+            },
+            {
+                id: 21, part: 2, level: "VD", topic: "Chương V. Pin điện và điện phân",
+                question: `Một nhóm học sinh lắp ráp pin Galvani Zn&ndash;Cu ở điều kiện chuẩn (25 &deg;C, dung dịch ZnSO<sub>4</sub> 1 M và CuSO<sub>4</sub> 1 M nối nhau bằng cầu muối KCl bão hòa). Biết ${e0("Zn<sup>2+</sup>/Zn")} = &minus;0,762 V; ${e0("Fe<sup>2+</sup>/Fe")} = &minus;0,440 V; ${e0("Cu<sup>2+</sup>/Cu")} = +0,340 V:`,
+                visualHtml: `
+                    <div class="mt-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex justify-center">
+                        <svg viewBox="0 0 380 148" class="w-full max-w-md h-36" aria-label="Sơ đồ pin Galvani Zn-Cu">
+                            <!-- Cốc trái: ZnSO4 -->
+                            <rect x="28" y="60" width="112" height="72" rx="6" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+                            <rect x="30" y="84" width="108" height="46" rx="4" fill="#dbeafe"/>
+                            <rect x="52" y="42" width="18" height="72" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+                            <text x="61" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Zn (&minus;)</text>
+                            <text x="84" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">ZnSO₄ 1 M</text>
+                            <!-- Cốc phải: CuSO4 -->
+                            <rect x="240" y="60" width="112" height="72" rx="6" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+                            <rect x="242" y="84" width="108" height="46" rx="4" fill="#7dd3fc"/>
+                            <rect x="310" y="42" width="18" height="72" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.6"/>
+                            <text x="319" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Cu (+)</text>
+                            <text x="296" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">CuSO₄ 1 M</text>
+                            <!-- Cầu muối KCl -->
+                            <path d="M114,96 L114,56 Q114,44 126,44 L254,44 Q266,44 266,56 L266,96" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M114,96 L114,56 Q114,44 126,44 L254,44 Q266,44 266,56 L266,96" fill="none" stroke="#fef3c7" stroke-width="6" stroke-linecap="round"/>
+                            <text x="190" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Cầu muối KCl</text>
+                            <!-- Dây dẫn & Vôn kế -->
+                            <polyline points="61,42 61,18 168,18" fill="none" stroke="#1e293b" stroke-width="2"/>
+                            <polyline points="212,18 319,18 319,42" fill="none" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="190" cy="18" r="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                            <text x="190" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">V</text>
+                            <!-- Mũi tên chiều dòng e -->
+                            <polygon points="122,13 132,18 122,23" fill="#dc2626"/>
+                            <text x="112" y="12" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">e⁻</text>
+                        </svg>
+                    </div>
+                `,
+                statements: [
+                    {
+                        origKey: "a", level: "NB", topic: "Chương V. Pin điện và điện phân",
+                        text: "Trong pin Galvani Zn&ndash;Cu, thanh kẽm (Zn) là cực âm (anode) và thanh đồng (Cu) là cực dương (cathode).",
+                        answer: true,
+                        explanation: `<b>Đúng (Biết).</b> Do ${e0("Zn<sup>2+</sup>/Zn")} (&minus;0,762 V) &lt; ${e0("Cu<sup>2+</sup>/Cu")} (+0,340 V) nên thanh Zn là cực âm (anode) và thanh Cu là cực dương (cathode).`
+                    },
+                    {
+                        origKey: "b", level: "TH", topic: "Chương V. Pin điện và điện phân",
+                        text: "Khi pin hoạt động, dòng electron di chuyển theo dây dẫn ngoài từ điện cực đồng sang điện cực kẽm.",
+                        answer: false,
+                        explanation: "<b>Sai (Hiểu).</b> Dòng electron luôn di chuyển theo dây dẫn ngoài từ cực âm (anode – nơi sinh ra electron: <b>thanh kẽm</b>) sang cực dương (cathode – <b>thanh đồng</b>)."
+                    },
+                    {
+                        origKey: "c", level: "TH", topic: "Chương V. Pin điện và điện phân",
+                        text: "Sau một thời gian pin hoạt động, khối lượng thanh kẽm giảm dần, khối lượng thanh đồng tăng dần và màu xanh dung dịch CuSO<sub>4</sub> nhạt dần.",
+                        answer: true,
+                        explanation: "<b>Đúng (Hiểu).</b> Ở anode Zn tan dần (Zn &rarr; Zn<sup>2+</sup> + 2e); ở cathode Cu bám thêm vào (Cu<sup>2+</sup> + 2e &rarr; Cu) làm nồng độ Cu<sup>2+</sup> giảm nên màu xanh dung dịch CuSO<sub>4</sub> nhạt dần."
+                    },
+                    {
+                        origKey: "d", level: "VD", topic: "Chương V. Pin điện và điện phân",
+                        text: "Nếu thay điện cực kẽm (trong ZnSO<sub>4</sub> 1 M) bằng điện cực sắt (trong FeSO<sub>4</sub> 1 M) tạo pin Fe&ndash;Cu ở điều kiện chuẩn thì sức điện động chuẩn giảm đi 0,322 V so với pin Zn&ndash;Cu.",
+                        answer: true,
+                        explanation: `<b>Đúng (Vận dụng).</b><br>• ${e0("pin(Zn–Cu)")} = 0,340 &minus; (&minus;0,762) = <b>1,102 V</b>.<br>• ${e0("pin(Fe–Cu)")} = 0,340 &minus; (&minus;0,440) = <b>0,780 V</b>.<br>&rArr; Sức điện động chuẩn giảm đi: 1,102 &minus; 0,780 = <b>0,322 V</b>.`
+                    }
+                ]
+            },
+            {
+                id: 22, part: 2, level: "VD", topic: "Chương V. Pin điện và điện phân",
+                question: `Một nhóm học sinh tiến hành điện phân 200 mL dung dịch CuSO<sub>4</sub> 1,0 M bằng hai điện cực graphite (than chì) với nguồn điện một chiều ở 25 &deg;C (biết ${e0("Cu<sup>2+</sup>/Cu")} = +0,340 V; ${e0("2H<sup>+</sup>/H<sub>2</sub>")} = 0,000 V):`,
+                visualHtml: `
+                    <div class="mt-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex justify-center">
+                        <svg viewBox="0 0 340 138" class="w-full max-w-sm h-34" aria-label="Sơ đồ điện phân dung dịch CuSO4 với điện cực than chì">
+                            <!-- Nguồn điện 1 chiều -->
+                            <rect x="135" y="6" width="70" height="24" rx="6" fill="#1e293b"/>
+                            <text x="170" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">DC (&minus; | +)</text>
+                            <polyline points="135,18 98,18 98,42" fill="none" stroke="#2563eb" stroke-width="2"/>
+                            <polyline points="205,18 242,18 242,42" fill="none" stroke="#dc2626" stroke-width="2"/>
+                            <!-- Cốc dung dịch CuSO4 -->
+                            <rect x="52" y="54" width="236" height="76" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                            <rect x="54" y="72" width="232" height="56" rx="6" fill="#bae6fd"/>
+                            <!-- Cathode (-) có lớp Cu đỏ bám -->
+                            <rect x="90" y="42" width="16" height="68" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
+                            <rect x="88" y="74" width="20" height="36" rx="2" fill="none" stroke="#d97706" stroke-width="3"/>
+                            <text x="68" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">Cathode (&minus;)</text>
+                            <text x="98" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Cu đỏ bám</text>
+                            <!-- Anode (+) có bọt khí O2 -->
+                            <rect x="234" y="42" width="16" height="68" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
+                            <circle cx="228" cy="84" r="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+                            <circle cx="256" cy="92" r="2.8" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+                            <circle cx="226" cy="98" r="2.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+                            <text x="272" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">Anode (+)</text>
+                            <text x="242" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Khí O₂↑</text>
+                            <text x="170" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">dd CuSO₄ 1,0 M</text>
+                        </svg>
+                    </div>
+                `,
+                statements: [
+                    {
+                        origKey: "a", level: "NB", topic: "Chương V. Pin điện và điện phân",
+                        text: "Trong bình điện phân, tại cực dương (anode) xảy ra quá trình oxi hóa, còn tại cực âm (cathode) xảy ra quá trình khử.",
+                        answer: true,
+                        explanation: "<b>Đúng (Biết).</b> Nguyên tắc chung của mọi bình điện phân: anode (+) xảy ra sự oxi hóa; cathode (&minus;) xảy ra sự khử."
+                    },
+                    {
+                        origKey: "b", level: "TH", topic: "Chương V. Pin điện và điện phân",
+                        text: "Khi ion Cu<sup>2+</sup> chưa bị khử hết, tại cathode có kim loại đồng màu đỏ bám vào, còn tại anode có bọt khí không màu O<sub>2</sub> thoát ra.",
+                        answer: true,
+                        explanation: "<b>Đúng (Hiểu).</b><br>• Cathode (&minus;): Cu<sup>2+</sup> + 2e &rarr; Cu (bám màu đỏ).<br>• Anode (+): 2H<sub>2</sub>O &rarr; O<sub>2</sub>&uarr; + 4H<sup>+</sup> + 4e (bọt khí O<sub>2</sub> không màu)."
+                    },
+                    {
+                        origKey: "c", level: "TH", topic: "Chương V. Pin điện và điện phân",
+                        text: "Khi ion Cu<sup>2+</sup> chưa bị khử hết, nồng độ ion H<sup>+</sup> sinh ra ở anode tăng dần làm giá trị pH của dung dịch tăng dần.",
+                        answer: false,
+                        explanation: "<b>Sai (Hiểu).</b> Nồng độ ion H<sup>+</sup> tăng dần (tạo dung dịch H<sub>2</sub>SO<sub>4</sub>) làm môi trường acid tăng lên &rArr; giá trị <b>pH của dung dịch giảm dần</b>."
+                    },
+                    {
+                        origKey: "d", level: "VD", topic: "Chương V. Pin điện và điện phân",
+                        text: "Nếu dừng điện phân khi ở cathode thu được 6,4 gam kim loại Cu thì ở anode đã thoát ra 2,48 lít khí O<sub>2</sub> (đo ở đkc 25 &deg;C, 1 bar; làm tròn đến hàng phần trăm).",
+                        answer: false,
+                        explanation: "<b>Sai (Vận dụng).</b> Số mol Cu = 6,4 / 64 = 0,1 mol (&lt; 0,2 mol Cu<sup>2+</sup> ban đầu).<br>Theo PTHH: 2CuSO<sub>4</sub> + 2H<sub>2</sub>O &rarr; 2Cu + O<sub>2</sub>&uarr; + 2H<sub>2</sub>SO<sub>4</sub> &rArr; n<sub>O<sub>2</sub></sub> = 0,1 / 2 = 0,05 mol.<br>&rArr; V<sub>O<sub>2</sub></sub> = 0,05 &times; 24,79 = 1,2395 L &approx; <b>1,24 L</b> (không phải 2,48 L)."
+                    }
+                ]
+            },
+
+            // ==================== PHẦN III: 6 CÂU TRẢ LỜI NGẮN ====================
+            {
+                id: 23, part: 3, level: "TH", topic: "Chương I. Ester – Lipid",
+                question: "Ứng với công thức phân tử C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>, có bao nhiêu đồng phân cấu tạo ester đơn chức, mạch hở?",
+                answer: "4",
+                explanation: "Các đồng phân cấu tạo ester đơn chức, mạch hở của C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> gồm:<br>1) HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> (propyl formate)<br>2) HCOOCH(CH<sub>3</sub>)<sub>2</sub> (isopropyl formate)<br>3) CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> (ethyl acetate)<br>4) C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub> (methyl propionate)<br>&rArr; Có <b>4</b> đồng phân.",
+                tip: "Công thức giải nhanh số đồng phân ester no, đơn chức, mạch hở C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n &le; 4): <b>2<sup>n&minus;2</sup></b> = 2<sup>4&minus;2</sup> = <b>4</b>."
+            },
+            {
+                id: 24, part: 3, level: "VD", topic: "Chương II. Carbohydrate",
+                question: "Lên men 162 kg tinh bột (chứa (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>) để sản xuất cồn sinh học với hiệu suất cả quá trình đạt 75%. Tính khối lượng ethanol (C<sub>2</sub>H<sub>5</sub>OH) thu được (theo đơn vị kg).",
+                answer: "69",
+                explanation: "Sơ đồ phản ứng: (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> &rarr; nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr; 2nC<sub>2</sub>H<sub>5</sub>OH.<br>• Số kmol mắt xích C<sub>6</sub>H<sub>10</sub>O<sub>5</sub> (M = 162) = 162 / 162 = <b>1 kmol</b>.<br>• Số kmol C<sub>2</sub>H<sub>5</sub>OH (H = 75%) = 2 &times; 1 &times; 75% = <b>1,5 kmol</b>.<br>• Khối lượng ethanol = 1,5 &times; 46 = <b>69</b> kg.",
+                tip: "Tính thuận theo hiệu suất (nhân 0,75): m = (162 / 162) &times; 2 &times; 46 &times; 0,75 = 92 &times; 0,75 = <b>69 kg</b>."
+            },
+            {
+                id: 25, part: 3, level: "TH", topic: "Chương III. Hợp chất chứa nitrogen",
+                question: "Cho dãy các chất sau: methylamine, aniline, glycine, alanine, Ala&ndash;Gly&ndash;Val, albumin (lòng trắng trứng). Có bao nhiêu chất trong dãy trên tác dụng được với dung dịch NaOH?",
+                answer: "4",
+                explanation: "Các chất tác dụng được với dung dịch NaOH gồm:<br>• Amino acid (có nhóm &ndash;COOH): <b>glycine, alanine</b>.<br>• Peptide và protein (phản ứng thủy phân trong kiềm): <b>Ala&ndash;Gly&ndash;Val, albumin</b>.<br>(Methylamine và aniline là các amine có tính base nên không tác dụng với NaOH).<br>&rArr; Có <b>4</b> chất.",
+                tip: "Loại ngay các amine (tính base); giữ lại toàn bộ amino acid, peptide và protein!"
+            },
+            {
+                id: 26, part: 3, level: "TH", topic: "Chương IV. Polymer và vật liệu polymer",
+                question: "Cho dãy các polymer sau: tinh bột, polyethylene (PE), cellulose, tơ nylon-6,6, poly(vinyl chloride) (PVC), tơ nitron (olon). Có bao nhiêu polymer trong dãy trên được điều chế bằng phản ứng trùng hợp?",
+                answer: "3",
+                explanation: "Phân loại theo nguồn gốc và phương pháp tổng hợp:<br>• <b>Trùng hợp (3 chất):</b> polyethylene (PE), poly(vinyl chloride) (PVC), tơ nitron (từ CH<sub>2</sub>=CH&ndash;CN).<br>• Trùng ngưng: tơ nylon-6,6.<br>• Thiên nhiên: tinh bột, cellulose.<br>&rArr; Có <b>3</b> polymer.",
+                tip: "Nhớ nhanh bộ 3 trùng hợp kinh điển hay ra thi: <b>PE – PVC – Tơ nitron (olon)</b>."
+            },
+            {
+                id: 27, part: 3, level: "VD", topic: "Chương V. Pin điện và điện phân",
+                question: "Trong quá trình tinh luyện đồng bằng điện phân dung dịch CuSO<sub>4</sub> với cường độ dòng điện không đổi I = 5 A trong thời gian 1 930 giây (hiệu suất 100%, chỉ có Cu<sup>2+</sup> bị khử ở cathode; dùng công thức n<sub>e</sub> = I&middot;t/F). Tính khối lượng đồng tinh khiết bám lên cathode (theo đơn vị gam).",
+                answer: "3,2",
+                explanation: "• Số mol electron trao đổi: n<sub>e</sub> = (I &middot; t) / F = (5 &times; 1 930) / 96 500 = <b>0,1 mol</b>.<br>• Quá trình khử tại cathode: Cu<sup>2+</sup> + 2e &rarr; Cu &rArr; n<sub>Cu</sub> = n<sub>e</sub> / 2 = 0,1 / 2 = <b>0,05 mol</b>.<br>• Khối lượng đồng bám lên cathode: m<sub>Cu</sub> = 0,05 &times; 64 = <b>3,2</b> gam.",
+                tip: "Nhớ tỉ số đẹp: 1 930 / 96 500 = 0,02 &rArr; n<sub>e</sub> = 5 &times; 0,02 = 0,1 mol &rArr; m<sub>Cu</sub> = 0,05 &times; 64 = <b>3,2 g</b>."
+            },
+            {
+                id: 28, part: 3, level: "VD", topic: "Chương V. Pin điện và điện phân",
+                question: `Cho ${e0("Zn<sup>2+</sup>/Zn")} = &minus;0,762 V; ${e0("Fe<sup>2+</sup>/Fe")} = &minus;0,440 V; ${e0("Cu<sup>2+</sup>/Cu")} = +0,340 V; ${e0("Ag<sup>+</sup>/Ag")} = +0,799 V. Xét 5 thí nghiệm ở điều kiện chuẩn: (1) Zn + dd FeSO<sub>4</sub>; (2) Cu + dd FeSO<sub>4</sub>; (3) Fe + dd CuSO<sub>4</sub>; (4) Cu + dd AgNO<sub>3</sub>; (5) Ag + dd CuSO<sub>4</sub>. Có bao nhiêu thí nghiệm xảy ra phản ứng hóa học?`,
+                answer: "3",
+                explanation: "Kim loại có E&deg; nhỏ hơn (tính khử mạnh hơn) khử được cation kim loại có E&deg; lớn hơn:<br>• (1) Zn (&minus;0,762) &lt; Fe (&minus;0,440) &rArr; <b>Xảy ra</b>.<br>• (2) Cu (+0,340) &gt; Fe (&minus;0,440) &rArr; Không xảy ra.<br>• (3) Fe (&minus;0,440) &lt; Cu (+0,340) &rArr; <b>Xảy ra</b>.<br>• (4) Cu (+0,340) &lt; Ag (+0,799) &rArr; <b>Xảy ra</b>.<br>• (5) Ag (+0,799) &gt; Cu (+0,340) &rArr; Không xảy ra.<br>&rArr; Có <b>3</b> thí nghiệm xảy ra phản ứng: (1), (3), (4).",
+                tip: "Xếp thứ tự dãy hoạt động: <b>Zn &gt; Fe &gt; Cu &gt; Ag</b>. Cứ kim loại đứng trước + muối kim loại đứng sau là có phản ứng!"
+            }
+        ];
+
+        // =========================================================================
+        // 2. HÀM TRỘN ĐỀ FISHER-YATES (ĐẢO CÂU HỎI, ĐÁP ÁN A/B/C/D & 4 Ý ĐÚNG/SAI)
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        function generateRandomizedExam() {
+            const examCode = String(Math.floor(1000 + Math.random() * 9000));
+            const shuffledQuestions = [];
+
+            [1, 2, 3].forEach(partNum => {
+                const partQs = shuffleArray(EXAM_DATA.filter(q => q.part === partNum));
+                partQs.forEach((origQ, idx) => {
+                    const qCopy = {
+                        ...origQ,
+                        displayNum: `Câu ${idx + 1}`
+                    };
+
+                    // Phần I: Đảo thứ tự 4 đáp án A/B/C/D và cập nhật vị trí đáp án đúng mới
+                    if (origQ.part === 1) {
+                        const indexedOpts = origQ.options.map((text, origIdx) => ({
+                            text,
+                            isCorrect: origIdx === origQ.answer
+                        }));
+                        const mixedOpts = shuffleArray(indexedOpts);
+                        qCopy.options = mixedOpts.map(o => o.text);
+                        qCopy.answer = mixedOpts.findIndex(o => o.isCorrect);
+                    }
+
+                    // Phần II: Đảo thứ tự 4 ý và gán lại nhãn hiển thị a, b, c, d
+                    if (origQ.part === 2) {
+                        const labels = ["a", "b", "c", "d"];
+                        const mixedStmts = shuffleArray(origQ.statements).map((st, sIdx) => ({
+                            ...st,
+                            label: labels[sIdx]
+                        }));
+                        qCopy.statements = mixedStmts;
+                    }
+
+                    shuffledQuestions.push(qCopy);
+                });
+            });
+
+            return { examCode, questions: shuffledQuestions };
+        }
+
+        // =========================================================================
+        // 3. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG & LOCALSTORAGE
+        // =========================================================================
+        const TEACHER_PIN = "1111";
+        const DRAFT_STORAGE_KEY = "hoa12_hk1_kntt_exam_draft_v1";
+        const HISTORY_STORAGE_KEY = "hoa12_hk1_kntt_teacher_history_v1";
+
+        let examState = {
+            studentName: "",
+            studentClass: "",
+            examCode: "",
+            questions: [],
+            answers: {},
+            flags: {},
+            submitted: false,
+            reviewMode: false,
+            activeFilter: "all",
+            timeRemaining: 50 * 60,
+            timeElapsed: 0,
+            timerInterval: null
+        };
+        let sessionHistory = [];
+
+        function saveDraft() {
+            if (examState.submitted || examState.reviewMode || !examState.questions.length) return;
+            try {
+                const payload = {
+                    studentName: examState.studentName,
+                    studentClass: examState.studentClass,
+                    examCode: examState.examCode,
+                    questions: examState.questions,
+                    answers: examState.answers,
+                    flags: examState.flags,
+                    timeRemaining: examState.timeRemaining,
+                    timeElapsed: examState.timeElapsed,
+                    savedAt: new Date().toLocaleTimeString("vi-VN")
+                };
+                localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function loadDraft() {
+            try {
+                const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+
+        function clearDraft() {
+            try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
+            const banner = document.getElementById("resume-draft-banner");
+            if (banner) banner.classList.add("hidden");
+        }
+
+        function saveHistory() {
+            try {
+                localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(sessionHistory));
+            } catch (e) {}
+        }
+
+        function loadHistory() {
+            try {
+                const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+                if (raw) sessionHistory = JSON.parse(raw);
+            } catch (e) { sessionHistory = []; }
+        }
+
+        function checkSavedDraftOnStart() {
+            const draft = loadDraft();
+            const banner = document.getElementById("resume-draft-banner");
+            if (draft && draft.studentName && Array.isArray(draft.questions) && draft.questions.length === 28) {
+                document.getElementById("resume-draft-info").innerHTML =
+                    `Thí sinh: <b>${escapeHtml(draft.studentName)}</b> (${escapeHtml(draft.studentClass || "Tự do")}) &bull; Mã đề: <b>${escapeHtml(draft.examCode || "---")}</b> &bull; Lưu lúc ${draft.savedAt || "gần đây"}`;
+                banner.classList.remove("hidden");
+            } else {
+                banner.classList.add("hidden");
+            }
+        }
+
+        function discardDraft() {
+            clearDraft();
+            showToast("Đã xóa bản nháp cũ.", "info");
+        }
+
+        function resumeDraft() {
+            const draft = loadDraft();
+            if (!draft || !Array.isArray(draft.questions)) return;
+            clearInterval(examState.timerInterval);
+            examState = {
+                studentName: draft.studentName,
+                studentClass: draft.studentClass || "Tự do",
+                examCode: draft.examCode || "0000",
+                questions: draft.questions,
+                answers: draft.answers || {},
+                flags: draft.flags || {},
+                submitted: false,
+                reviewMode: false,
+                activeFilter: "all",
+                timeRemaining: typeof draft.timeRemaining === "number" ? draft.timeRemaining : 50 * 60,
+                timeElapsed: typeof draft.timeElapsed === "number" ? draft.timeElapsed : 0,
+                timerInterval: null
+            };
+            enterExamScreenUI(`Đã khôi phục bài thi Mã đề ${examState.examCode}!`);
+        }
+
+        // =========================================================================
+        // 4. TIỆN ÍCH GIAO DIỆN (TOAST, MODAL, FORMAT)
+        // =========================================================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function formatScoreVN(num) {
+            return Number(num).toFixed(2).replace(".", ",");
+        }
+
+        function formatClock(totalSeconds) {
+            const safe = Math.max(0, Math.floor(totalSeconds));
+            const m = Math.floor(safe / 60);
+            const s = safe % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function normalizeShortAnswer(val) {
+            if (val === undefined || val === null) return "";
+            const cleaned = String(val).trim().replace(/,/g, ".").replace(/\s+/g, "");
+            if (cleaned === "" || cleaned === "-" || cleaned === ".") return "";
+            const parsed = Number(cleaned);
+            if (!Number.isNaN(parsed)) return String(parsed);
+            return cleaned;
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const colors = {
+                info: "bg-slate-800 text-white border-slate-700",
+                success: "bg-emerald-600 text-white border-emerald-500",
+                warning: "bg-amber-500 text-white border-amber-400",
+                error: "bg-rose-600 text-white border-rose-500"
+            };
+            const icons = { info: "💡", success: "✅", warning: "⚠️", error: "❌" };
+            const toast = document.createElement("div");
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-sm font-medium flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${icons[type] || "💡"}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove("opacity-0", "translate-y-2");
+            });
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+
+        function toggleDrawer(open) {
+            const overlay = document.getElementById("map-drawer-overlay");
+            const drawer = document.getElementById("map-drawer");
+            if (open) {
+                overlay.classList.remove("hidden");
+                drawer.classList.remove("translate-x-full");
+            } else {
+                overlay.classList.add("hidden");
+                drawer.classList.add("translate-x-full");
+            }
+        }
+
+        function openReferenceModal() {
+            document.getElementById("reference-modal").classList.remove("hidden");
+        }
+
+        // =========================================================================
+        // 5. KHỞI ĐỘNG BÀI THI & ĐỒNG HỒ ĐẾM NGƯỢC 50 PHÚT
+        // =========================================================================
+        function startExam() {
+            const nameInput = document.getElementById("student-name").value.trim();
+            const classInput = document.getElementById("student-class").value.trim();
+
+            if (!nameInput) {
+                showToast("Vui lòng nhập Họ và tên thí sinh trước khi bắt đầu!", "warning");
+                document.getElementById("student-name").focus();
+                return;
+            }
+
+            clearInterval(examState.timerInterval);
+            clearDraft();
+            const generated = generateRandomizedExam();
+
+            examState = {
+                studentName: nameInput,
+                studentClass: classInput || "Tự do",
+                examCode: generated.examCode,
+                questions: generated.questions,
+                answers: {},
+                flags: {},
+                submitted: false,
+                reviewMode: false,
+                activeFilter: "all",
+                timeRemaining: 50 * 60,
+                timeElapsed: 0,
+                timerInterval: null
+            };
+
+            saveDraft();
+            enterExamScreenUI(`Đã tạo Mã đề ${examState.examCode} (đảo câu hỏi & đáp án). Chúc em làm bài thật tốt!`);
+        }
+
+        function enterExamScreenUI(toastMsg) {
+            document.getElementById("header-student-name").textContent = examState.studentName;
+            document.getElementById("header-student-class").textContent = `(${examState.studentClass})`;
+            document.getElementById("header-exam-code").textContent = `MĐ: ${examState.examCode}`;
+
+            document.getElementById("header-submit-btn").classList.remove("hidden");
+            document.getElementById("bottom-submit-bar").classList.remove("hidden");
+            document.getElementById("header-back-result-btn").classList.add("hidden");
+
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.remove("hidden");
+
+            filterPart("all");
+            updateProgressAndDrawer();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: "instant" });
+            showToast(toastMsg, "success");
+        }
+
+        function startTimer() {
+            clearInterval(examState.timerInterval);
+            const timerBox = document.getElementById("timer-box");
+            const timerDisplay = document.getElementById("timer-display");
+            timerBox.classList.remove("timer-danger");
+
+            const updateDisplay = () => {
+                timerDisplay.textContent = formatClock(examState.timeRemaining);
+                if (examState.timeRemaining <= 300 && examState.timeRemaining > 0) {
+                    timerBox.classList.add("timer-danger");
+                } else {
+                    timerBox.classList.remove("timer-danger");
+                }
+            };
+
+            updateDisplay();
+            examState.timerInterval = setInterval(() => {
+                if (examState.submitted) {
+                    clearInterval(examState.timerInterval);
+                    return;
+                }
+                examState.timeElapsed += 1;
+                examState.timeRemaining -= 1;
+                updateDisplay();
+
+                if (examState.timeRemaining === 300) {
+                    showToast("Cảnh báo: Chỉ còn 5 phút làm bài!", "warning");
+                }
+                if (examState.timeRemaining <= 0) {
+                    clearInterval(examState.timerInterval);
+                    finalizeExam(true);
+                }
+                if (examState.timeElapsed % 5 === 0) saveDraft();
+            }, 1000);
+        }
+
+        // =========================================================================
+        // 6. HIỂN THỊ CÂU HỎI & XỬ LÝ TƯƠNG TÁC
+        // =========================================================================
+        function filterPart(part) {
+            examState.activeFilter = part;
+            ["all", 1, 2, 3].forEach(p => {
+                const btn = document.getElementById(`tab-${p}`);
+                if (!btn) return;
+                if (String(p) === String(part)) {
+                    btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition";
+                } else {
+                    btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition";
+                }
+            });
+            renderAllQuestions();
+        }
+
+        function renderAllQuestions() {
+            const container = document.getElementById("questions-container");
+            container.innerHTML = "";
+
+            const sections = [
+                {
+                    part: 1,
+                    title: "PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (4,50 điểm)",
+                    desc: "Trả lời từ câu 1 đến câu 18. Mỗi câu hỏi chỉ chọn một phương án (0,25 điểm/câu).",
+                    color: "bg-indigo-600"
+                },
+                {
+                    part: 2,
+                    title: "PHẦN II. Trắc nghiệm đúng sai (4,00 điểm)",
+                    desc: "Trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai. Điểm lũy tiến: 1 ý = 0,10đ; 2 ý = 0,25đ; 3 ý = 0,50đ; 4 ý = 1,00đ.",
+                    color: "bg-emerald-600"
+                },
+                {
+                    part: 3,
+                    title: "PHẦN III. Trắc nghiệm trả lời ngắn (1,50 điểm)",
+                    desc: "Trả lời từ câu 1 đến câu 6. Nhập trực tiếp con số (0,25 điểm/câu; chấp nhận cả dấu phẩy và dấu chấm).",
+                    color: "bg-amber-500"
+                }
+            ];
+
+            sections.forEach(sec => {
+                if (examState.activeFilter !== "all" && Number(examState.activeFilter) !== sec.part) return;
+
+                const secHeader = document.createElement("div");
+                secHeader.className = "rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs flex items-start gap-3";
+                secHeader.innerHTML = `
+                    <div class="w-1.5 self-stretch rounded-full ${sec.color} shrink-0"></div>
+                    <div>
+                        <h2 class="font-extrabold text-slate-800 text-base sm:text-lg">${sec.title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${sec.desc}</p>
+                    </div>
+                `;
+                container.appendChild(secHeader);
+
+                const qs = examState.questions.filter(q => q.part === sec.part);
+                qs.forEach(q => {
+                    const card = document.createElement("div");
+                    card.id = `q-card-${q.id}`;
+                    card.className = "bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-6 scroll-mt-24 transition";
+                    card.innerHTML = buildQuestionCardHTML(q);
+                    container.appendChild(card);
+                });
+            });
+        }
+
+        function buildQuestionCardHTML(q) {
+            const isLocked = examState.reviewMode;
+            const showSolution = examState.reviewMode;
+            const isFlagged = Boolean(examState.flags[q.id]);
+
+            const partBadgeColor = q.part === 1 ? "bg-indigo-100 text-indigo-800" : q.part === 2 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
+            const partRoman = q.part === 1 ? "Phần I" : q.part === 2 ? "Phần II" : "Phần III";
+
+            let bodyHTML = "";
+
+            // --- PHẦN I ---
+            if (q.part === 1) {
+                const userAns = examState.answers[q.id];
+                const letters = ["A", "B", "C", "D"];
+                bodyHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = "btn-3d bg-white border-2 border-slate-200 text-slate-800";
+                    let badgeCls = "bg-slate-100 text-slate-700";
+
+                    if (showSolution) {
+                        if (idx === q.answer) {
+                            cls = "btn-3d btn-3d-correct border-2";
+                            badgeCls = "bg-emerald-600 text-white";
+                        } else if (userAns === idx && idx !== q.answer) {
+                            cls = "btn-3d btn-3d-wrong border-2";
+                            badgeCls = "bg-rose-600 text-white";
+                        }
+                    } else if (userAns === idx) {
+                        cls = "btn-3d btn-3d-selected border-2";
+                        badgeCls = "bg-indigo-600 text-white";
+                    }
+
+                    bodyHTML += `
+                        <button type="button" ${isLocked ? "disabled" : ""} onclick="selectPart1(${q.id}, ${idx})"
+                            class="${cls} rounded-2xl p-3.5 text-left flex items-start gap-3 text-sm sm:text-base font-medium cursor-pointer disabled:cursor-default">
+                            <span class="w-7 h-7 rounded-xl ${badgeCls} font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                bodyHTML += `</div>`;
+            }
+
+            // --- PHẦN II ---
+            if (q.part === 2) {
+                const userObj = examState.answers[q.id] || {};
+                bodyHTML = `<div class="mt-4 space-y-3">`;
+                q.statements.forEach(st => {
+                    const chosen = userObj[st.label];
+                    let rowBg = "bg-slate-50/70 border-slate-200";
+                    if (showSolution) {
+                        if (chosen === st.answer) rowBg = "bg-emerald-50/70 border-emerald-300";
+                        else rowBg = "bg-rose-50/60 border-rose-200";
+                    }
+
+                    const trueBtnCls = chosen === true
+                        ? "bg-indigo-600 text-white border-indigo-700 shadow-xs"
+                        : "bg-white text-slate-700 border-slate-300 hover:bg-indigo-50";
+                    const falseBtnCls = chosen === false
+                        ? "bg-rose-600 text-white border-rose-700 shadow-xs"
+                        : "bg-white text-slate-700 border-slate-300 hover:bg-rose-50";
+
+                    bodyHTML += `
+                        <div class="p-3.5 sm:p-4 rounded-2xl border ${rowBg} transition">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                                    <span class="font-extrabold text-emerald-700 mr-1">${st.label})</span> ${st.text}
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                    <button type="button" ${isLocked ? "disabled" : ""} onclick="selectPart2(${q.id}, '${st.label}', true)"
+                                        class="px-4 py-2 rounded-xl border font-bold text-xs sm:text-sm transition ${trueBtnCls} disabled:opacity-80">
+                                        Đúng
+                                    </button>
+                                    <button type="button" ${isLocked ? "disabled" : ""} onclick="selectPart2(${q.id}, '${st.label}', false)"
+                                        class="px-4 py-2 rounded-xl border font-bold text-xs sm:text-sm transition ${falseBtnCls} disabled:opacity-80">
+                                        Sai
+                                    </button>
+                                </div>
+                            </div>
+                            ${showSolution ? `
+                                <div class="mt-2.5 pt-2.5 border-t border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    <span class="inline-block px-2 py-0.5 rounded-md font-bold mr-1.5 ${st.answer ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                        Đáp án: ${st.answer ? 'ĐÚNG' : 'SAI'}
+                                    </span>
+                                    ${st.explanation}
+                                </div>
+                            ` : ""}
+                        </div>
+                    `;
+                });
+                bodyHTML += `</div>`;
+            }
+
+            // --- PHẦN III ---
+            if (q.part === 3) {
+                const userVal = examState.answers[q.id] || "";
+                const isCorrect = normalizeShortAnswer(userVal) === normalizeShortAnswer(q.answer);
+                let inputBorder = "border-slate-300 focus:border-amber-500 focus:ring-amber-100";
+                if (showSolution) {
+                    inputBorder = isCorrect
+                        ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                        : "border-rose-500 bg-rose-50 text-rose-900";
+                }
+
+                bodyHTML = `
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <label for="input-q-${q.id}" class="text-sm font-bold text-slate-700">Đáp số:</label>
+                            <input id="input-q-${q.id}" type="text" maxlength="6" inputmode="decimal"
+                                value="${escapeHtml(userVal)}" ${isLocked ? "disabled" : ""}
+                                oninput="inputPart3(${q.id}, this.value)"
+                                placeholder="Nhập số..."
+                                class="w-36 px-4 py-2.5 rounded-2xl border-2 ${inputBorder} focus:ring-4 outline-none font-mono font-extrabold text-lg text-center tracking-wider transition">
+                        </div>
+                        <span class="text-xs text-slate-500">Chấp nhận số nguyên hoặc thập phân (dấu <b>,</b> hay <b>.</b> đều đúng).</span>
+                    </div>
+                `;
+            }
+
+            // Hộp lời giải cho Phần I & III (chỉ hiện sau khi nộp bài)
+            let solutionBoxHTML = "";
+            if (showSolution && q.part !== 2) {
+                const ansDisplay = q.part === 1 ? ["A", "B", "C", "D"][q.answer] : q.answer;
+                solutionBoxHTML = `
+                    <div class="mt-4 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+                        <div class="font-extrabold text-indigo-900 flex items-center gap-1.5">
+                            <span>💡</span> Đáp án đúng: <span class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white">${ansDisplay}</span>
+                        </div>
+                        <div class="text-slate-800"><b>Lời giải chi tiết:</b> ${q.explanation}</div>
+                        ${q.tip ? `<div class="text-indigo-800 pt-1"><b>⚡ Mẹo giải nhanh:</b> ${q.tip}</div>` : ""}
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-xl ${partBadgeColor} font-extrabold text-xs sm:text-sm">
+                            ${partRoman} • ${q.displayNum}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">
+                            ${q.topic}
+                        </span>
+                    </div>
+                    <button type="button" onclick="toggleFlag(${q.id})" title="Cắm cờ xem lại"
+                        class="px-2.5 py-1.5 rounded-xl border text-xs font-bold transition shrink-0 ${isFlagged ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}">
+                        ${isFlagged ? "🚩 Đã cắm cờ" : "🏳️ Cắm cờ"}
+                    </button>
+                </div>
+                <div class="mt-3 text-slate-800 text-sm sm:text-base font-medium leading-relaxed">
+                    ${q.question}
+                </div>
+                ${q.visualHtml || ""}
+                ${bodyHTML}
+                ${solutionBoxHTML}
+            `;
+        }
+
+        function updateSingleCard(qId) {
+            const q = examState.questions.find(item => item.id === qId);
+            const card = document.getElementById(`q-card-${qId}`);
+            if (q && card) {
+                card.innerHTML = buildQuestionCardHTML(q);
+            }
+        }
+
+        function selectPart1(qId, optIdx) {
+            examState.answers[qId] = optIdx;
+            updateSingleCard(qId);
+            updateProgressAndDrawer();
+            saveDraft();
+        }
+
+        function selectPart2(qId, label, val) {
+            if (!examState.answers[qId]) examState.answers[qId] = {};
+            examState.answers[qId][label] = val;
+            updateSingleCard(qId);
+            updateProgressAndDrawer();
+            saveDraft();
+        }
+
+        function inputPart3(qId, rawVal) {
+            const sanitized = rawVal.replace(/[^0-9.,-]/g, "");
+            if (sanitized !== rawVal) {
+                const el = document.getElementById(`input-q-${qId}`);
+                if (el) el.value = sanitized;
+            }
+            examState.answers[qId] = sanitized;
+            updateProgressAndDrawer();
+            saveDraft();
+        }
+
+        function toggleFlag(qId) {
+            examState.flags[qId] = !examState.flags[qId];
+            updateSingleCard(qId);
+            updateProgressAndDrawer();
+            saveDraft();
+        }
+
+        function isQuestionAnswered(q) {
+            const ans = examState.answers[q.id];
+            if (q.part === 1) return ans !== undefined && ans !== null;
+            if (q.part === 2) return ans && Object.keys(ans).length === 4;
+            if (q.part === 3) return normalizeShortAnswer(ans) !== "";
+            return false;
+        }
+
+        function isQuestionFullyCorrect(q) {
+            const ans = examState.answers[q.id];
+            if (q.part === 1) return ans === q.answer;
+            if (q.part === 2) {
+                if (!ans) return false;
+                return q.statements.every(st => ans[st.label] === st.answer);
+            }
+            if (q.part === 3) return normalizeShortAnswer(ans) === normalizeShortAnswer(q.answer);
+            return false;
+        }
+
+        function updateProgressAndDrawer() {
+            const total = examState.questions.length;
+            const answeredCount = examState.questions.filter(isQuestionAnswered).length;
+            const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+            document.getElementById("header-progress-text").textContent = `${answeredCount}/${total} câu`;
+            document.getElementById("header-progress-bar").style.width = `${pct}%`;
+            document.getElementById("bottom-progress-count").textContent = `${answeredCount}/${total}`;
+
+            const g1 = document.getElementById("drawer-grid-p1");
+            const g2 = document.getElementById("drawer-grid-p2");
+            const g3 = document.getElementById("drawer-grid-p3");
+            g1.innerHTML = ""; g2.innerHTML = ""; g3.innerHTML = "";
+
+            examState.questions.forEach(q => {
+                const answered = isQuestionAnswered(q);
+                const flagged = Boolean(examState.flags[q.id]);
+                let cls = "bg-white border-slate-300 text-slate-700 hover:bg-slate-100";
+
+                if (examState.reviewMode) {
+                    cls = isQuestionFullyCorrect(q)
+                        ? "bg-emerald-500 border-emerald-600 text-white"
+                        : "bg-rose-500 border-rose-600 text-white";
+                } else if (flagged) {
+                    cls = "bg-amber-400 border-amber-500 text-slate-900 font-extrabold";
+                } else if (answered) {
+                    cls = "bg-indigo-600 border-indigo-700 text-white";
+                }
+
+                const shortNum = q.displayNum.replace("Câu ", "");
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `h-9 rounded-xl border text-xs font-bold transition flex items-center justify-center ${cls}`;
+                btn.textContent = shortNum;
+                btn.onclick = () => jumpToQuestion(q.id);
+
+                if (q.part === 1) g1.appendChild(btn);
+                else if (q.part === 2) g2.appendChild(btn);
+                else g3.appendChild(btn);
+            });
+        }
+
+        function jumpToQuestion(qId) {
+            toggleDrawer(false);
+            if (examState.activeFilter !== "all") {
+                filterPart("all");
+            }
+            const el = document.getElementById(`q-card-${qId}`);
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "center" });
+                el.classList.add("ring-4", "ring-indigo-300");
+                setTimeout(() => el.classList.remove("ring-4", "ring-indigo-300"), 1200);
+            }
+        }
+
+        // =========================================================================
+        // 7. CHẤM ĐIỂM CHUẨN BỘ GD&ĐT & PHIẾU BÁO ĐIỂM
+        // =========================================================================
+        function openSubmitConfirm() {
+            const total = examState.questions.length;
+            const answeredCount = examState.questions.filter(isQuestionAnswered).length;
+            const unanswered = total - answeredCount;
+            const flaggedCount = Object.values(examState.flags).filter(Boolean).length;
+
+            let msg = `Em đã hoàn thành <b>${answeredCount}/${total}</b> câu hỏi (Mã đề <b>${examState.examCode}</b>).`;
+            if (unanswered > 0) {
+                msg += `<br><span class="text-rose-600 font-semibold">⚠️ Còn ${unanswered} câu chưa trả lời đầy đủ!</span>`;
+            } else {
+                msg += `<br><span class="text-emerald-700 font-semibold">🎉 Em đã trả lời đầy đủ tất cả 28 câu hỏi!</span>`;
+            }
+            if (flaggedCount > 0) {
+                msg += `<br><span class="text-amber-700 font-semibold">🚩 Có ${flaggedCount} câu đang cắm cờ xem lại.</span>`;
+            }
+
+            document.getElementById("submit-summary-text").innerHTML = msg;
+            document.getElementById("submit-modal").classList.remove("hidden");
+        }
+
+        function calcPart2Score(correctCount) {
+            if (correctCount === 1) return 0.10;
+            if (correctCount === 2) return 0.25;
+            if (correctCount === 3) return 0.50;
+            if (correctCount === 4) return 1.00;
+            return 0.00;
+        }
+
+        function finalizeExam(autoSubmitted = false) {
+            closeModal("submit-modal");
+            clearInterval(examState.timerInterval);
+            examState.submitted = true;
+            clearDraft();
+
+            let scoreP1 = 0, correctP1 = 0;
+            let scoreP2 = 0;
+            const p2Breakdown = [];
+            let scoreP3 = 0, correctP3 = 0;
+
+            const topicStats = {};
+            const levelStats = {
+                NB: { label: "Biết (37,5%)", correct: 0, total: 0 },
+                TH: { label: "Hiểu (35,0%)", correct: 0, total: 0 },
+                VD: { label: "Vận dụng (27,5%)", correct: 0, total: 0 }
+            };
+
+            const addStat = (topic, level, isOk) => {
+                if (!topicStats[topic]) topicStats[topic] = { correct: 0, total: 0 };
+                topicStats[topic].total += 1;
+                if (isOk) topicStats[topic].correct += 1;
+
+                if (levelStats[level]) {
+                    levelStats[level].total += 1;
+                    if (isOk) levelStats[level].correct += 1;
+                }
+            };
+
+            examState.questions.forEach(q => {
+                const ans = examState.answers[q.id];
+                if (q.part === 1) {
+                    const ok = ans === q.answer;
+                    if (ok) {
+                        correctP1 += 1;
+                        scoreP1 += 0.25;
+                    }
+                    addStat(q.topic, q.level, ok);
+                } else if (q.part === 2) {
+                    let cCount = 0;
+                    q.statements.forEach(st => {
+                        const ok = ans && ans[st.label] === st.answer;
+                        if (ok) cCount += 1;
+                        addStat(st.topic || q.topic, st.level, ok);
+                    });
+                    const qScore = calcPart2Score(cCount);
+                    scoreP2 += qScore;
+                    p2Breakdown.push(`${q.displayNum}: ${cCount}/4 ý (+${formatScoreVN(qScore)}đ)`);
+                } else if (q.part === 3) {
+                    const ok = normalizeShortAnswer(ans) === normalizeShortAnswer(q.answer);
+                    if (ok) {
+                        correctP3 += 1;
+                        scoreP3 += 0.25;
+                    }
+                    addStat(q.topic, q.level, ok);
+                }
+            });
+
+            const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+            let rank = "Cần cố gắng", rankCls = "bg-rose-100 text-rose-800", comment = "Em cần ôn tập kỹ lại trọng tâm 5 chương Học kì I, đặc biệt là Chương V (Pin điện & Điện phân chiếm 17/40 lệnh hỏi) và các bài toán tính hiệu suất, điện phân.";
+            if (totalScore >= 9.0) {
+                rank = "Xuất sắc"; rankCls = "bg-emerald-100 text-emerald-800";
+                comment = "Tuyệt vời! Em đã nắm rất vững trọn bộ 5 chương Hóa học 12 Học kì I và xử lí cực kỳ chuẩn xác các câu hỏi vận dụng!";
+            } else if (totalScore >= 8.0) {
+                rank = "Giỏi"; rankCls = "bg-indigo-100 text-indigo-800";
+                comment = "Rất giỏi! Nền tảng kiến thức của em rất chắc chắn. Hãy soát lại vài ý bẫy nhỏ ở Phần II Đúng/Sai để chinh phục trọn vẹn điểm 9–10 nhé.";
+            } else if (totalScore >= 6.5) {
+                rank = "Khá"; rankCls = "bg-cyan-100 text-cyan-800";
+                comment = "Em đạt mức Khá! Hãy xem lại lời giải chi tiết ở các chương còn sai để rút kinh nghiệm cho kì thi Học kì I chính thức.";
+            } else if (totalScore >= 5.0) {
+                rank = "Đạt"; rankCls = "bg-amber-100 text-amber-800";
+                comment = "Em đã đạt mức cơ bản. Nên luyện thêm cách tính sức điện động pin Galvani, viết quá trình điện phân và phân loại polymer.";
+            }
+
+            // Hiển thị Phiếu Báo Điểm
+            document.getElementById("res-name").textContent = examState.studentName;
+            document.getElementById("res-class").textContent = examState.studentClass;
+            document.getElementById("res-exam-code").textContent = examState.examCode;
+            document.getElementById("res-time").textContent = formatClock(examState.timeElapsed);
+            document.getElementById("res-total-score").textContent = formatScoreVN(totalScore);
+
+            const rankBadge = document.getElementById("res-rank-badge");
+            rankBadge.textContent = rank;
+            rankBadge.className = `inline-block mt-1 px-4 py-1.5 rounded-xl font-extrabold text-lg ${rankCls}`;
+            document.getElementById("res-rank-comment").textContent = comment;
+
+            document.getElementById("res-p1-score").textContent = formatScoreVN(scoreP1);
+            document.getElementById("res-p1-detail").textContent = `Đúng ${correctP1}/18 câu`;
+
+            document.getElementById("res-p2-score").textContent = formatScoreVN(scoreP2);
+            document.getElementById("res-p2-detail").innerHTML = p2Breakdown.map(line => `<div>• ${line}</div>`).join("");
+
+            document.getElementById("res-p3-score").textContent = formatScoreVN(scoreP3);
+            document.getElementById("res-p3-detail").textContent = `Đúng ${correctP3}/6 câu`;
+
+            // Render Ma trận mức độ nhận thức
+            const levelContainer = document.getElementById("res-level-analysis");
+            levelContainer.innerHTML = "";
+            Object.keys(levelStats).forEach(key => {
+                const st = levelStats[key];
+                const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+                const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 50 ? "bg-amber-500" : "bg-rose-500";
+                levelContainer.innerHTML += `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                            <span>${st.label}</span>
+                            <span>${st.correct}/${st.total} lệnh (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Render phân tích theo 5 Chương (đúng chuẩn ma trận file gốc)
+            const topicOrder = [
+                { key: "Chương I. Ester – Lipid", note: "3 lệnh" },
+                { key: "Chương II. Carbohydrate", note: "4 lệnh" },
+                { key: "Chương III. Hợp chất chứa nitrogen", note: "7 lệnh" },
+                { key: "Chương IV. Polymer và vật liệu polymer", note: "9 lệnh" },
+                { key: "Chương V. Pin điện và điện phân", note: "17 lệnh" }
+            ];
+            const topicContainer = document.getElementById("res-topic-analysis");
+            topicContainer.innerHTML = "";
+            const weakTopics = [];
+            const strongTopics = [];
+
+            topicOrder.forEach(({ key, note }) => {
+                const st = topicStats[key];
+                if (!st) return;
+                const pct = Math.round((st.correct / st.total) * 100);
+                let badge = "Ổn định", barCls = "bg-indigo-500", textCls = "text-indigo-700";
+                if (pct >= 80) {
+                    badge = "Điểm mạnh"; barCls = "bg-emerald-500"; textCls = "text-emerald-700";
+                    strongTopics.push(key);
+                } else if (pct < 60) {
+                    badge = "Cần củng cố"; barCls = "bg-rose-500"; textCls = "text-rose-700";
+                    weakTopics.push(key);
+                }
+                topicContainer.innerHTML += `
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white">
+                        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="font-bold text-slate-800">${key} <span class="text-xs font-medium text-slate-400">(${note})</span></span>
+                            <span class="font-bold ${textCls}">${st.correct}/${st.total} lệnh (${pct}%) • ${badge}</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                            <div class="h-full ${barCls} rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const studyPlanEl = document.getElementById("res-study-plan");
+            if (weakTopics.length > 0) {
+                studyPlanEl.innerHTML = `<b>📌 Gợi ý ôn tập cho em:</b> Hãy ưu tiên xem lại lời giải chi tiết ở phần <b>${weakTopics.join(", ")}</b>. ${strongTopics.length > 0 ? `Em đang làm rất tốt ở phần <b>${strongTopics.join(", ")}</b>, tiếp tục phát huy nhé!` : ""}`;
+            } else {
+                studyPlanEl.innerHTML = `<b>🌟 Nhận xét lộ trình:</b> Em nắm rất chắc và đồng đều cả 5 chương Học kì I Hóa học 12! Bấm <b>Xem lại &amp; Lời giải 28 câu</b> để ghi nhớ thêm các mẹo giải nhanh siêu tốc nhé.`;
+            }
+
+            // Lưu vào lịch sử Góc Giáo Viên
+            const nowStr = new Date().toLocaleString("vi-VN");
+            sessionHistory.unshift({
+                name: examState.studentName,
+                className: examState.studentClass,
+                examCode: examState.examCode,
+                p1: formatScoreVN(scoreP1),
+                p2: formatScoreVN(scoreP2),
+                p3: formatScoreVN(scoreP3),
+                total: formatScoreVN(totalScore),
+                time: nowStr
+            });
+            saveHistory();
+
+            showResultScreen();
+            showToast(
+                autoSubmitted ? "Hết thời gian 50 phút! Hệ thống đã tự động nộp bài." : "Nộp bài thành công! Phiếu báo điểm đã sẵn sàng.",
+                autoSubmitted ? "warning" : "success"
+            );
+        }
+
+        function showResultScreen() {
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function enterReviewMode() {
+            examState.reviewMode = true;
+            document.getElementById("header-submit-btn").classList.add("hidden");
+            document.getElementById("bottom-submit-bar").classList.add("hidden");
+            document.getElementById("header-back-result-btn").classList.remove("hidden");
+
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.remove("hidden");
+            filterPart("all");
+            updateProgressAndDrawer();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetToStart() {
+            clearInterval(examState.timerInterval);
+            document.getElementById("student-name").value = "";
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.add("hidden");
+            document.getElementById("start-screen").classList.remove("hidden");
+            checkSavedDraftOnStart();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // =========================================================================
+        // 8. GÓC GIÁO VIÊN (PIN: 1111) & XUẤT FILE CSV/EXCEL
+        // =========================================================================
+        function openTeacherModal() {
+            document.getElementById("teacher-pin-input").value = "";
+            document.getElementById("teacher-pin-error").classList.add("hidden");
+            document.getElementById("teacher-pin-view").classList.remove("hidden");
+            document.getElementById("teacher-dashboard-view").classList.add("hidden");
+            document.getElementById("teacher-modal").classList.remove("hidden");
+            setTimeout(() => document.getElementById("teacher-pin-input").focus(), 100);
+        }
+
+        function verifyTeacherPin() {
+            const val = document.getElementById("teacher-pin-input").value.trim();
+            if (val === TEACHER_PIN) {
+                document.getElementById("teacher-pin-view").classList.add("hidden");
+                document.getElementById("teacher-dashboard-view").classList.remove("hidden");
+                renderTeacherTable();
+            } else {
+                document.getElementById("teacher-pin-error").classList.remove("hidden");
+            }
+        }
+
+        function renderTeacherTable() {
+            document.getElementById("teacher-total-count").textContent = sessionHistory.length;
+            const tbody = document.getElementById("teacher-history-tbody");
+            if (sessionHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">Chưa có lượt nộp bài nào trên thiết bị này.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = sessionHistory.map((row, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-semibold text-slate-500">${idx + 1}</td>
+                    <td class="p-3 font-bold text-slate-800">${escapeHtml(row.name)}</td>
+                    <td class="p-3 text-slate-600">${escapeHtml(row.className)}</td>
+                    <td class="p-3 text-center font-mono font-bold text-indigo-700">${escapeHtml(row.examCode || "---")}</td>
+                    <td class="p-3 text-center font-mono">${row.p1}</td>
+                    <td class="p-3 text-center font-mono">${row.p2}</td>
+                    <td class="p-3 text-center font-mono">${row.p3}</td>
+                    <td class="p-3 text-center font-mono font-extrabold text-emerald-700">${row.total}</td>
+                    <td class="p-3 text-slate-500 text-xs">${escapeHtml(row.time)}</td>
+                </tr>
+            `).join("");
+        }
+
+        function exportTeacherCSV() {
+            if (sessionHistory.length === 0) {
+                showToast("Chưa có dữ liệu điểm để xuất file!", "warning");
+                return;
+            }
+            const headers = ["STT", "Họ và tên", "Lớp/Trường", "Mã đề", "Điểm Phần I", "Điểm Phần II", "Điểm Phần III", "Tổng điểm", "Thời điểm nộp"];
+            const rows = sessionHistory.map((r, i) => [
+                i + 1,
+                `"${String(r.name).replace(/"/g, '""')}"`,
+                `"${String(r.className).replace(/"/g, '""')}"`,
+                `"${r.examCode || "---"}"`,
+                `"${r.p1}"`,
+                `"${r.p2}"`,
+                `"${r.p3}"`,
+                `"${r.total}"`,
+                `"${r.time}"`
+            ].join(","));
+
+            const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Bang_Diem_HK1_Hoa12_KNTT.csv";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("Đã xuất file Bang_Diem_HK1_Hoa12_KNTT.csv!", "success");
+        }
+
+        function clearTeacherHistory() {
+            sessionHistory = [];
+            saveHistory();
+            renderTeacherTable();
+            showToast("Đã xóa toàn bộ lịch sử bảng điểm trên thiết bị.", "info");
+        }
+
+        // Khởi tạo an toàn khi mở trang
+        function initApp() {
+            const pinInput = document.getElementById("teacher-pin-input");
+            if (pinInput) {
+                pinInput.addEventListener("keydown", function(e) {
+                    if (e.key === "Enter") verifyTeacherPin();
+                });
+            }
+            loadHistory();
+            checkSavedDraftOnStart();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
